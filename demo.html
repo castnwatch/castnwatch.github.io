@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cast'n Watch — Page de démonstration</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg: #f8fafc; --fg: #0f172a; --muted: #475569; --accent: #2563eb; --card: #ffffff; --line: #e2e8f0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b1220; --fg: #e2e8f0; --muted: #94a3b8; --accent: #93c5fd; --card: #0f172a; --line: #1e293b; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  h2 { font-size: 1.05rem; margin: 28px 0 8px; color: var(--accent); }
+  .muted { color: var(--muted); }
+  video { width: 100%; border-radius: 12px; background: #000; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Page de démonstration</h1>
+  <p class="muted">Free test videos to try Cast'n Watch (for App Review and Play review) — vidéos libres pour essayer
+    l'application. Lancez une vidéo, puis touchez le badge « vidéo » de Cast'n Watch : <em>Lire</em> ou <em>Diffuser</em>.</p>
+
+  <h2>1. Flux HLS (m3u8), plusieurs qualités</h2>
+  <video controls playsinline preload="none"
+         src="https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8"></video>
+  <p class="muted">Exemple de flux HLS publié par Apple pour les développeurs.</p>
+
+  <h2>2. Fichier MP4</h2>
+  <video controls playsinline preload="none"
+         src="https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4"></video>
+  <p class="muted">Bande-annonce de « Sintel » © Blender Foundation (durian.blender.org), licence
+    <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+</main>
+</body>
+</html>

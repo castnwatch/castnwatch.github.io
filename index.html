@@ -3,10 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cast'n Watch</title>
-<meta http-equiv="refresh" content="0; url=privacy.html">
+<title>Cast'n Watch — Vos vidéos du web sur la TV</title>
+<meta name="description" content="Cast'n Watch envoie les vidéos du web et du téléphone sur Chromecast, Google TV, Apple TV et les Smart TV DLNA.">
+<style>
+  :root { --bg: #f8fafc; --fg: #0f172a; --muted: #475569; --accent: #2563eb; --card: #ffffff; --line: #e2e8f0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b1220; --fg: #e2e8f0; --muted: #94a3b8; --accent: #93c5fd; --card: #0f172a; --line: #1e293b; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
+  h1 { font-size: 2rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; color: var(--accent); }
+  p, li { color: var(--fg); }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-top: 20px; }
+  a { color: var(--accent); }
+  ul { padding-left: 20px; }
+</style>
 </head>
 <body>
-<p><a href="privacy.html">Politique de confidentialité de Cast'n Watch</a></p>
+<main>
+  <h1>Cast'n Watch</h1>
+  <p class="muted">Vos vidéos du web et du téléphone sur la TV, pour Android et iPhone.</p>
+
+  <div class="card">
+    Ouvrez un site dans le navigateur de Cast'n Watch et lancez la vidéo : l'application la repère, et vous la
+    diffusez en un geste sur votre Chromecast, votre Google TV, votre Apple TV ou votre Smart TV DLNA. Sans compte,
+    sans publicité, avec un bloqueur de publicités et de popups intégré.
+  </div>
+
+  <h2>Fonctionnalités</h2>
+  <ul>
+    <li>Détection automatique des vidéos des pages (HLS/m3u8, MP4, TS, MKV, WebM), choix de la qualité.</li>
+    <li>Diffusion vers Chromecast, Google TV, téléviseurs DLNA/UPnP et AirPlay, avec liste de lecture.</li>
+    <li>Relais par le téléphone pour les vidéos qu'une TV ne peut pas lire seule, conversion HLS → TS pour les TV DLNA.</li>
+    <li>Lecteur intégré, vidéos du téléphone, onglets, navigation privée, favoris et historique.</li>
+  </ul>
+
+  <h2>Liens</h2>
+  <ul>
+    <li><a href="support.html">Assistance et questions fréquentes</a></li>
+    <li><a href="privacy.html">Politique de confidentialité</a></li>
+    <li><a href="support.html#mentions">Mentions légales</a></li>
+  </ul>
+
+  <p class="muted">Chromecast et Google TV sont des marques de Google LLC ; AirPlay et Apple TV sont des marques
+    d'Apple Inc. Cast'n Watch n'est affilié ni à Google ni à Apple.</p>
+</main>
 </body>
 </html>

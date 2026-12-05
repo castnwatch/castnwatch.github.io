@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cast'n Watch — Assistance</title>
+<style>
+  :root { --bg: #f8fafc; --fg: #0f172a; --muted: #475569; --accent: #2563eb; --card: #ffffff; --line: #e2e8f0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b1220; --fg: #e2e8f0; --muted: #94a3b8; --accent: #93c5fd; --card: #0f172a; --line: #1e293b; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.8rem; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; color: var(--accent); }
+  h3 { font-size: 1rem; margin: 20px 0 4px; }
+  p, li { color: var(--fg); }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-top: 20px; }
+  a { color: var(--accent); }
+  ul, ol { padding-left: 20px; }
+  nav { margin-bottom: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="index.html">Cast'n Watch</a> · <a href="privacy.html">Confidentialité</a></nav>
+  <h1>Assistance</h1>
+  <p class="muted">Cast'n Watch pour Android et iPhone</p>
+
+  <div class="card">
+    <strong>Une question, un problème ?</strong> Le plus efficace : dans l'application, menu ⋮ (ou Réglages) →
+    <em>Signaler un problème</em>. Un rapport technique anonyme, que vous pouvez relire, est joint à un e-mail
+    prêt à envoyer. Vous pouvez aussi écrire directement à
+    <a href="mailto:castnwatch.support@gmail.com">castnwatch.support@gmail.com</a>.
+    Réponse en français ou en anglais, en général sous quelques jours.
+  </div>
+
+  <h2>Diffuser une vidéo sur la TV</h2>
+  <ol>
+    <li>Connectez le téléphone au même Wi‑Fi que la TV (ou le Chromecast, l'Apple TV, la box).</li>
+    <li>Ouvrez le site dans Cast'n Watch et lancez la vidéo.</li>
+    <li>Touchez le badge « 1 vidéo » qui apparaît sur la page, puis <em>Diffuser</em>, et choisissez la TV.</li>
+  </ol>
+  <p>Pendant une diffusion, <em>Diffuser</em> propose aussi d'ajouter d'autres vidéos à la liste de lecture :
+    elles s'enchaînent toutes seules (sur iPhone, tant que Cast'n Watch reste ouvert : l'écran reste allumé
+    pendant la diffusion).</p>
+
+  <h2>Questions fréquentes</h2>
+
+  <h3>Ma TV n'apparaît pas dans la liste</h3>
+  <ul>
+    <li>Vérifiez que le téléphone et la TV sont sur le même réseau Wi‑Fi, pas sur un réseau « invité » (qui
+      isole souvent les appareils) ; coupez un éventuel VPN.</li>
+    <li>Sur iPhone : Réglages → Confidentialité et sécurité → Réseau local → activez Cast'n Watch.</li>
+    <li>Pour une TV DLNA, vérifiez
+      que la fonction de partage multimédia (DLNA, « Screen Mirroring »/« Partage » selon les marques) est activée
+      dans les réglages de la TV, puis touchez <em>Rechercher à nouveau</em>.</li>
+    <li>Redémarrer la box ou la TV règle souvent les problèmes de détection.</li>
+  </ul>
+
+  <h3>Aucune vidéo n'est détectée sur la page</h3>
+  <ul>
+    <li>Lancez d'abord la lecture de la vidéo sur la page : beaucoup de sites ne chargent la vidéo qu'à ce moment.</li>
+    <li>Les vidéos protégées par DRM (plateformes de streaming payantes) ne peuvent pas être détectées ni diffusées.</li>
+    <li>Les publicités et les petits aperçus des miniatures sont volontairement ignorés, comme les vidéos YouTube.</li>
+  </ul>
+
+  <h3>La vidéo démarre sur le téléphone mais pas sur la TV</h3>
+  <ul>
+    <li>Certains sites n'autorisent la lecture que depuis leur page : Cast'n Watch passe alors automatiquement par le
+      téléphone (relais), qui doit rester allumé et connecté au Wi‑Fi pendant la diffusion. Sur iPhone, gardez
+      l'application ouverte pendant un relais.</li>
+    <li>Pour une TV DLNA qui ne lit pas les flux HLS (m3u8), réglez <em>Conversion HLS → TS</em> sur « Toujours »
+      dans la fenêtre de diffusion.</li>
+  </ul>
+
+  <h3>Apple TV / AirPlay</h3>
+  <ul>
+    <li>Sur iPhone, Cast'n Watch utilise l'AirPlay d'iOS : touchez <em>Diffuser</em> puis le choix AirPlay, ou le
+      bouton AirPlay du lecteur.</li>
+    <li>Sur Android, la première diffusion vers une Apple TV peut demander le code à 4 chiffres affiché sur la TV.</li>
+  </ul>
+
+  <h3>YouTube et téléchargements</h3>
+  <p>YouTube n'est pas pris en charge : Cast'n Watch ne détecte pas ses vidéos. Pour regarder YouTube sur la TV,
+    utilisez l'application YouTube et son bouton de diffusion.</p>
+  <p>Cast'n Watch ne télécharge pas les vidéos du web : il les lit et les diffuse, sans en garder de copie.</p>
+
+  <h3>Supprimer mes données</h3>
+  <p>Réglages → <em>Effacer toutes mes données locales</em>. Pour un rapport déjà envoyé : Réglages →
+    <em>Demander la suppression de mes données envoyées</em>. Voir la
+    <a href="privacy.html">politique de confidentialité</a>.</p>
+
+  <h2 id="mentions">Mentions légales</h2>
+  <p class="muted">Éditeur : Thibault Jahjah-Oueis, à titre personnel, joignable à
+    <a href="mailto:castnwatch.support@gmail.com">castnwatch.support@gmail.com</a>. Hébergement : GitHub Pages,
+    GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, +1 877 448 4820.</p>
+  <p class="muted">Cast'n Watch n'héberge ni ne fournit aucun contenu et n'est affilié à aucun site ou fournisseur
+    de vidéos : diffusez uniquement des contenus que vous avez le droit de regarder. Chromecast et Google TV sont
+    des marques de Google LLC ; AirPlay et Apple TV sont des marques d'Apple Inc. Cast'n Watch n'est affilié ni à
+    Google ni à Apple.</p>
+</main>
+</body>
+</html>

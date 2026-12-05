@@ -18,87 +18,121 @@
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-top: 20px; }
   a { color: var(--accent); }
   ul { padding-left: 20px; }
+  nav { margin-bottom: 24px; }
 </style>
 </head>
 <body>
 <main>
+  <nav><a href="index.html">Cast'n Watch</a> · <a href="support.html">Assistance</a></nav>
   <h1>Politique de confidentialité</h1>
-  <p class="muted">Cast'n Watch (application Android) — dernière mise à jour : 24 septembre 2026</p>
+  <p class="muted">Cast'n Watch pour Android et iPhone — dernière mise à jour : 5 décembre 2026</p>
 
   <div class="card">
-    <strong>En bref :</strong> Cast'n Watch ne collecte aucune donnée personnelle. Pas de compte, pas de
-    publicité, pas de statistiques d'utilisation, pas de pisteur. Ce que l'application enregistre
-    (historique, favoris, téléchargements, réglages) reste sur votre téléphone et n'est envoyé à personne.
-    Seule exception, à votre initiative : un rapport technique anonyme que vous pouvez choisir d'envoyer
-    par e-mail pour signaler un problème (section 4).
+    <strong>En bref :</strong> Cast'n Watch n'a ni compte, ni serveur, ni publicité, ni pisteur. Ce que
+    l'application enregistre (historique, favoris, onglets, réglages) reste sur votre téléphone.
+    Le développeur ne reçoit rien, sauf le rapport technique que vous choisissez de lui envoyer par e-mail
+    pour signaler un problème (section 5). Le seul composant tiers intégré est le SDK Google Cast, qui sert à
+    diffuser vers un Chromecast (section 4).
   </div>
 
   <h2>1. Données enregistrées sur votre téléphone</h2>
   <p>Pour fonctionner, l'application conserve localement, uniquement sur votre appareil :</p>
   <ul>
     <li>l'historique de navigation et les favoris ;</li>
-    <li>les onglets ouverts, pour les retrouver au prochain lancement ;</li>
-    <li>les vidéos que vous choisissez de télécharger, et leurs miniatures ;</li>
-    <li>vos réglages (bloqueur de publicités, page d'accueil, etc.).</li>
+    <li>les onglets ouverts, pour les retrouver au prochain lancement (pas les onglets de navigation privée) ;</li>
+    <li>les cookies et données des sites que vous visitez, comme dans tout navigateur ;</li>
+    <li>la liste des vidéos du téléphone que vous avez choisies pour les lire ou les diffuser ;</li>
+    <li>sur Android, les clés d'appairage AirPlay des Apple TV que vous avez associées ;</li>
+    <li>vos réglages (bloqueur de publicités, page d'accueil, mémoire tampon, etc.) et un journal technique récent.</li>
   </ul>
-  <p>Ces données ne quittent jamais le téléphone. Vous pouvez les effacer à tout moment dans l'application
-    (Paramètres pour l'historique et les favoris, écran des vidéos pour les téléchargements) ou en
+  <p>La <strong>navigation privée</strong> utilise un espace séparé (cookies, stockage, cache), effacé à la
+    fermeture du dernier onglet privé, et rien n'est ajouté à l'historique.</p>
+  <p>Vous pouvez tout effacer à tout moment : Réglages → <em>Effacer toutes mes données locales</em>, ou en
     désinstallant l'application.</p>
 
   <h2>2. Vidéos de votre téléphone</h2>
-  <p>L'application n'accède aux vidéos de votre téléphone <strong>qu'après votre autorisation explicite</strong>,
-    donnée dans la fenêtre d'autorisation d'Android. Sans cette autorisation, aucune vidéo n'est lue ni listée.
-    Les vidéos ne sont jamais envoyées sur internet : quand vous en diffusez une sur votre téléviseur, elle est
-    transmise directement du téléphone au téléviseur, sur votre réseau local, via une adresse aléatoire valable
-    pour cette diffusion. Vous pouvez retirer l'autorisation à tout moment dans les réglages d'Android.</p>
+  <p>Cast'n Watch n'a <strong>aucun accès global</strong> à vos photos et vidéos et ne demande aucune
+    autorisation pour cela : vous choisissez vous-même, dans le sélecteur du système (Android ou iOS), chaque
+    vidéo à lire ou à diffuser. Les vidéos ne sont jamais envoyées sur internet : quand vous en diffusez une,
+    elle est transmise directement du téléphone au téléviseur, sur votre réseau local, via une adresse aléatoire
+    valable pour cette diffusion.</p>
 
   <h2>3. Connexions réseau</h2>
   <ul>
-    <li><strong>Sites que vous visitez :</strong> comme tout navigateur, l'application se connecte aux sites que vous
-      ouvrez. Ces sites peuvent appliquer leur propre politique de confidentialité et déposer des cookies,
-      conservés sur votre téléphone.</li>
-    <li><strong>Liste de blocage des publicités :</strong> environ une fois par semaine, l'application télécharge une
-      liste publique de domaines publicitaires depuis GitHub (raw.githubusercontent.com). Aucune donnée vous
+    <li><strong>Sites que vous visitez :</strong> comme tout navigateur, l'application se connecte aux sites que
+      vous ouvrez, qui appliquent leur propre politique de confidentialité. Ce que vous tapez dans la barre
+      d'adresse sans être une adresse web est envoyé au moteur de recherche Google.</li>
+    <li><strong>Listes de blocage des publicités :</strong> environ une fois par semaine, l'application télécharge
+      des listes publiques de domaines publicitaires depuis GitHub (raw.githubusercontent.com). Aucune donnée vous
       concernant n'est envoyée ; GitHub voit seulement, comme pour toute connexion, l'adresse IP de la requête.</li>
-    <li><strong>Diffusion sur la TV :</strong> la recherche des téléviseurs (Chromecast, DLNA) se fait sur votre réseau
-      Wi‑Fi local. La diffusion vers un Chromecast utilise le SDK Google Cast fourni par les services Google Play,
-      soumis à la <a href="https://policies.google.com/privacy">politique de confidentialité de Google</a>.</li>
+    <li><strong>Recherche des téléviseurs :</strong> la recherche des Chromecast, téléviseurs DLNA et récepteurs
+      AirPlay se fait uniquement sur votre réseau Wi‑Fi local. Sur iPhone, iOS vous demande d'autoriser l'accès
+      au réseau local pour cela.</li>
+    <li><strong>Relais par le téléphone :</strong> pour les vidéos qu'un téléviseur ne peut pas lire seul,
+      le téléphone récupère la vidéo auprès du site, comme le navigateur, et la transmet au téléviseur sur le
+      réseau local. Rien ne passe par un serveur du développeur.</li>
   </ul>
 
-  <h2>4. Signalement d'un problème (facultatif)</h2>
-  <p>Depuis le menu ou les paramètres, « Signaler un problème » prépare un rapport technique joint à un e-mail,
+  <h2>4. SDK Google Cast (diffusion vers un Chromecast)</h2>
+  <p>La diffusion vers un Chromecast ou une Google TV utilise le SDK Google Cast, fourni par Google : sur Android
+    il fait partie des services Google Play, sur iPhone il est intégré à l'application. Selon les déclarations de
+    Google, ce SDK peut collecter des identifiants d'appareil, des données d'interaction et des données de
+    diagnostic, non associés à votre identité, pour faire fonctionner la diffusion et à des fins d'analyse par
+    Google. Ces données sont traitées par Google selon sa
+    <a href="https://policies.google.com/privacy">politique de confidentialité</a> ; le développeur n'y a pas accès.</p>
+
+  <h2>5. Signalement d'un problème (facultatif)</h2>
+  <p>Depuis le menu ou les réglages, « Signaler un problème » prépare un rapport technique joint à un e-mail,
     dans votre propre application de messagerie. Rien n'est envoyé sans que vous validiez l'envoi, et vous pouvez
-    lire le rapport avant. Il contient : la version de l'application, le modèle du téléphone et la version
-    d'Android, les versions de WebView et des services Google Play, le type de réseau, la mémoire et le stockage
-    disponibles, les réglages de l'application, l'état des téléchargements et de la diffusion, les plantages
-    enregistrés et le journal technique récent de l'application.</p>
-  <p>Il ne contient ni votre historique, ni vos favoris, ni vos fichiers, ni identifiant de l'appareil ou de compte.
-    Les adresses web sont réduites au nom du site, et les adresses e-mail et adresses réseau (IP, MAC) sont masquées.
-    Le rapport sert uniquement à corriger les problèmes, n'est jamais partagé, et est supprimé une fois le problème
-    traité. Comme pour tout e-mail, votre adresse d'expéditeur est visible par le destinataire.</p>
+    lire le rapport avant. Il contient : la version de l'application, le modèle du téléphone et la version du
+    système, la version des composants utilisés (WebView et services Google Play sur Android), le type de réseau,
+    la mémoire et le stockage disponibles, les réglages de l'application, l'état de la diffusion, les plantages
+    enregistrés (sur iPhone, ceux qu'iOS transmet à l'application) et le journal technique récent de
+    l'application.</p>
+  <p>Il ne contient ni votre historique, ni le nom des sites que vous visitez, ni vos favoris, ni vos fichiers,
+    ni identifiant de l'appareil ou de compte : les adresses web y sont masquées, comme les adresses e-mail et les
+    adresses réseau (IP, MAC). Comme pour tout e-mail, votre adresse d'expéditeur est visible par le destinataire,
+    ainsi que ce que vous écrivez dans le message (le site concerné, si vous choisissez de l'indiquer).</p>
+  <p>Le rapport sert uniquement à corriger les problèmes et à vous répondre ; il n'est jamais partagé et il est
+    supprimé une fois le problème traité, au plus tard 12 mois après sa réception. Base légale : votre
+    consentement, exprimé en envoyant l'e-mail.</p>
 
-  <h2>5. Partage de données</h2>
-  <p>Cast'n Watch ne vend, ne loue et ne partage aucune donnée. L'application ne dispose d'aucun serveur : le
-    développeur n'a accès qu'aux rapports que vous choisissez d'envoyer.</p>
+  <h2>6. Partage et vente de données</h2>
+  <p>Cast'n Watch ne vend, ne loue et ne partage aucune donnée, n'affiche aucune publicité et n'utilise aucun
+    outil de statistiques ou de suivi publicitaire. Le développeur n'a accès qu'aux rapports que vous choisissez
+    d'envoyer.</p>
 
-  <h2>6. Autorisations demandées</h2>
+  <h2>7. Autorisations demandées</h2>
   <ul>
-    <li><strong>Internet et état du réseau / Wi‑Fi :</strong> naviguer et trouver les téléviseurs de votre réseau.</li>
-    <li><strong>Vidéos :</strong> uniquement si vous l'autorisez, pour lire et diffuser les vidéos du téléphone.</li>
-    <li><strong>Notifications :</strong> afficher la progression des téléchargements.</li>
-    <li><strong>Service au premier plan :</strong> poursuivre un téléchargement lancé par vous quand l'application est en arrière-plan.</li>
+    <li><strong>Internet, état du réseau et du Wi‑Fi, multidiffusion Wi‑Fi</strong> (Android) : naviguer,
+      trouver les téléviseurs de votre réseau et leur transmettre la vidéo.</li>
+    <li><strong>Réseau local</strong> (iPhone) : trouver les téléviseurs de votre réseau et leur transmettre la
+      vidéo.</li>
+    <li><strong>Appareil photo, micro et ajout à Photos</strong> (iPhone) : seulement à votre demande, quand une
+      page vous propose d'envoyer une photo ou une vidéo que vous prenez sur le moment, ou quand vous enregistrez
+      dans Photos une image d'une page. iOS vous demande d'abord votre accord. Les pages ne peuvent pas utiliser
+      la caméra ni le micro en direct.</li>
+    <li><strong>Notifications</strong> (Android) : afficher la diffusion en cours, avec le bouton Arrêter.</li>
+    <li><strong>Service au premier plan</strong> (Android) : continuer la diffusion vers la TV quand l'écran est
+      éteint ou l'application quittée.</li>
   </ul>
 
-  <h2>7. Enfants</h2>
-  <p>L'application n'est pas destinée aux enfants de moins de 13 ans et ne collecte sciemment aucune donnée les concernant.</p>
+  <h2>8. Vos droits</h2>
+  <p>Conformément au RGPD, vous pouvez demander l'accès à un rapport que vous avez envoyé, sa rectification ou sa
+    suppression, en écrivant à l'adresse ci-dessous (ou depuis l'application : Réglages → <em>Demander la
+    suppression de mes données envoyées</em>). Vous pouvez aussi adresser une réclamation à la
+    <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
 
-  <h2>8. Modifications</h2>
-  <p>Toute modification de cette politique sera publiée sur cette page, avec sa date de mise à jour.</p>
+  <h2>9. Public</h2>
+  <p>L'application donne un accès libre au web : elle s'adresse aux adultes et n'est pas destinée aux enfants.
+    Elle ne collecte sciemment aucune donnée concernant des enfants.</p>
 
-  <h2>9. Contact</h2>
-  <p>Pour toute question sur cette politique :
-    castnwatch.support@gmail.com
-    <a href="https://github.com/castnwatch/castnwatch.github.io/issues">ouvrez une demande sur la page GitHub du projet</a>.</p>
+  <h2>10. Modifications</h2>
+  <p>Toute modification de cette politique est publiée sur cette page, avec sa date de mise à jour.</p>
+
+  <h2>11. Contact</h2>
+  <p>Responsable du traitement : Thibault Jahjah-Oueis, développeur de Cast'n Watch, joignable à
+    <a href="mailto:castnwatch.support@gmail.com">castnwatch.support@gmail.com</a>.</p>
 </main>
 </body>
 </html>
