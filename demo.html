@@ -15,7 +15,12 @@
   h1 { font-size: 1.6rem; margin: 0 0 4px; }
   h2 { font-size: 1.05rem; margin: 28px 0 8px; color: var(--accent); }
   .muted { color: var(--muted); }
-  video { width: 100%; border-radius: 12px; background: #000; }
+  figure { margin: 0; }
+  /* 16:9 before anything loads (both videos are 16:9), so the poster fills the frame. */
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
+  /* The video's title: Cast'n Watch names the video after it, so keep it short (under ~60 characters). */
+  figcaption { margin-top: 8px; font-weight: 600; line-height: 1.4; }
+  figure + p { margin-top: 2px; }
   a { color: var(--accent); }
 </style>
 </head>
@@ -26,13 +31,19 @@
     l'application. Lancez une vidéo, puis touchez le badge « vidéo » de Cast'n Watch : <em>Lire</em> ou <em>Diffuser</em>.</p>
 
   <h2>1. Flux HLS (m3u8), plusieurs qualités</h2>
-  <video controls playsinline preload="none"
-         src="https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8"></video>
+  <figure>
+    <video controls playsinline preload="none" poster="img/hls-poster.jpg"
+           src="https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_ts/master.m3u8"></video>
+    <figcaption>Flux HLS de démonstration (Apple)</figcaption>
+  </figure>
   <p class="muted">Exemple de flux HLS publié par Apple pour les développeurs.</p>
 
   <h2>2. Fichier MP4</h2>
-  <video controls playsinline preload="none"
-         src="https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4"></video>
+  <figure>
+    <video controls playsinline preload="none" poster="img/sintel-poster.jpg"
+           src="https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4"></video>
+    <figcaption>Sintel, bande-annonce (Blender Foundation)</figcaption>
+  </figure>
   <p class="muted">Bande-annonce de « Sintel » © Blender Foundation (durian.blender.org), licence
     <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
 </main>
