@@ -5,14 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cast'n Watch — Vos vidéos du web sur la TV</title>
 <meta name="description" content="Cast'n Watch envoie les vidéos du web et du téléphone sur Chromecast, Google TV, Apple TV et les Smart TV DLNA.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
 <style>
+  @font-face { font-family: Poppins; font-weight: 600; font-style: normal; src: url(fonts/poppins_semibold.ttf) format("truetype"); font-display: swap; }
   :root { --bg: #f8fafc; --fg: #0f172a; --muted: #475569; --accent: #2563eb; --card: #ffffff; --line: #e2e8f0; }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #0b1220; --fg: #e2e8f0; --muted: #94a3b8; --accent: #93c5fd; --card: #0f172a; --line: #1e293b; }
   }
   body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
-  h1 { font-size: 2rem; margin: 0 0 4px; }
+  h1 { font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 600; font-size: 2rem; line-height: 1.2; margin: 0; }
+  .brand { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; }
+  .brand img { display: block; flex: none; border-radius: 13px; }
   h2 { font-size: 1.15rem; margin: 32px 0 8px; color: var(--accent); }
   p, li { color: var(--fg); }
   .muted { color: var(--muted); }
@@ -23,7 +32,10 @@
 </head>
 <body>
 <main>
-  <h1>Cast'n Watch</h1>
+  <header class="brand">
+    <img src="apple-touch-icon.png" width="56" height="56" alt="">
+    <h1>Cast'n Watch</h1>
+  </header>
   <p class="muted">Vos vidéos du web et du téléphone sur la TV, pour Android et iPhone.</p>
 
   <div class="card">
@@ -36,7 +48,7 @@
   <ul>
     <li>Détection automatique des vidéos des pages (HLS/m3u8, MP4, TS, MKV, WebM), choix de la qualité.</li>
     <li>Diffusion vers Chromecast, Google TV, téléviseurs DLNA/UPnP et AirPlay, avec liste de lecture.</li>
-    <li>Relais par le téléphone pour les vidéos qu'une TV ne peut pas lire seule, conversion HLS → TS pour les TV DLNA.</li>
+    <li>Relais par le téléphone pour les vidéos qu'une TV ne peut pas lire seule, adaptation des flux HLS pour les TV DLNA.</li>
     <li>Lecteur intégré, vidéos du téléphone, onglets, navigation privée, favoris et historique.</li>
   </ul>
 
