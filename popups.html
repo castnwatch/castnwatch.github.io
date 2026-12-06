@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cast'n Watch — Démonstration des popups</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+<style>
+  @font-face { font-family: Poppins; font-weight: 600; font-style: normal; src: url(fonts/poppins_semibold.ttf) format("truetype"); font-display: swap; }
+  :root { --bg: #f8fafc; --fg: #0f172a; --muted: #475569; --accent: #2563eb; --card: #ffffff; --line: #e2e8f0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b1220; --fg: #e2e8f0; --muted: #94a3b8; --accent: #93c5fd; --card: #0f172a; --line: #1e293b; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  .kicker { margin: 0 0 6px; color: var(--accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  h1 { font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 600; font-size: 1.6rem; line-height: 1.3; margin: 0 0 4px; }
+  .muted { color: var(--muted); }
+  .byline { margin: 0 0 16px; }
+  figure { margin: 20px 0 0; }
+  /* The film's own shape (1280 × 534), so the poster fills the frame before anything loads. */
+  video { display: block; width: 100%; height: auto; aspect-ratio: 1280 / 534; border-radius: 12px; background: #000; }
+  /* The video's title: Cast'n Watch names the video after it, so keep it short (under ~60 characters). */
+  figcaption { margin-top: 8px; font-weight: 600; line-height: 1.4; }
+  .play {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 14px; padding: 0 24px;
+    border: 0; border-radius: 999px; background: #2563eb; color: #ffffff; cursor: pointer;
+    font: 600 1rem/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .play:hover { background: #1d4ed8; }
+  .play:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .play svg { width: 14px; height: 16px; fill: currentColor; }
+  .credit { margin-top: 10px; font-size: 0.9rem; }
+  a { color: var(--accent); }
+  footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <article>
+    <p class="kicker">Cinéma libre</p>
+    <h1>Tears of Steel, de la science-fiction à Amsterdam</h1>
+    <p class="muted byline">Court métrage de la Blender Foundation&nbsp;· 2012&nbsp;· 12&nbsp;minutes</p>
+    <p>Dans un futur envahi par les robots, une équipe de scientifiques se retrouve à l'Oude Kerk, la plus ancienne
+      église d'Amsterdam, pour rejouer un moment décisif du passé&nbsp;: la dernière chance de sauver le monde.</p>
+
+    <figure>
+      <video id="film" controls playsinline preload="none" poster="img/tos-poster.jpg"
+             src="https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov"></video>
+      <figcaption>Tears of Steel (Blender Foundation)</figcaption>
+    </figure>
+    <button class="play" id="play" type="button">
+      <svg viewBox="0 0 14 16" aria-hidden="true"><path d="M1 1.6v12.8a1 1 0 0 0 1.5.86l10.6-6.4a1 1 0 0 0 0-1.72L2.5.74A1 1 0 0 0 1 1.6z"/></svg>
+      Lire la vidéo
+    </button>
+    <p class="muted credit">«&nbsp;Tears of Steel&nbsp;» © Blender Foundation (mango.blender.org), licence
+      <a href="https://creativecommons.org/licenses/by/3.0/deed.fr">CC BY 3.0</a>.</p>
+
+    <p>Réalisé par Ian Hubert avec de vrais acteurs, le film a servi à perfectionner les effets visuels de Blender,
+      le logiciel libre de 3D&nbsp;: suivi de caméra, rendu photoréaliste, incrustation. Comme les autres films
+      de la Blender Foundation, il est publié sous licence libre&nbsp;: chacun peut le voir, le partager et le
+      réutiliser en citant ses auteurs.</p>
+  </article>
+
+  <footer class="muted">
+    Une page de démonstration de <a href="index.html">Cast'n Watch</a>. Comme sur beaucoup de sites de vidéos,
+    «&nbsp;Lire la vidéo&nbsp;» ouvre aussi une fenêtre (example.com)&nbsp;: Cast'n Watch la bloque et
+    l'indique par «&nbsp;Popup bloquée&nbsp;: example.com&nbsp;».
+  </footer>
+</main>
+<script>
+  // Like many video sites, the play button also opens a window: Cast'n Watch blocks it and
+  // says « Popup bloquée : example.com ». The film starts first, while the tap still counts.
+  document.getElementById('play').addEventListener('click', function () {
+    var playing = document.getElementById('film').play();
+    if (playing && playing.catch) playing.catch(function () {});
+    window.open('https://example.com/');
+  });
+</script>
+</body>
+</html>
