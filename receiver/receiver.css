@@ -1,0 +1,68 @@
+/* Cast'n Watch receiver. A TV seen from the sofa: big type, high contrast,
+   nothing heavy to draw (old Chromecasts have weak GPUs: no blur). */
+@font-face { font-family: Poppins; font-weight: 600; src: url(../fonts/poppins_semibold.ttf) format("truetype"); }
+
+:root {
+  --navy: #0b1220;
+  --deep: #0b2a6f;
+  --accent: #22d3ee;
+  --blue: #2563eb;
+  --fg: #f1f5f9;
+  --muted: #94a3b8;
+  --cue-size: 4.4vh;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; color: var(--fg);
+  font-family: Poppins, "Google Sans", Roboto, sans-serif; }
+
+#player-slot, #player-slot video, cast-media-player { position: absolute; inset: 0; width: 100%; height: 100%; }
+#player-slot video { object-fit: contain; background: #000; }
+video::cue { font-size: var(--cue-size); line-height: 1.25; color: #fff; background: rgba(0, 0, 0, 0.62);
+  text-shadow: 0 0 0.15em #000; }
+
+/* The picture behind the loading and error screens. */
+#poster-layer { position: absolute; inset: 0; pointer-events: none; }
+#poster { position: absolute; inset: 0; background: center / cover no-repeat; opacity: 0.35; }
+
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 8vh 12vw; gap: 2.4vh; }
+.screen[hidden] { display: none; }
+#idle { background: radial-gradient(120% 120% at 20% 10%, #1e3a8a 0%, var(--deep) 35%, var(--navy) 75%); }
+#loading, #error, #sleep-done { background: linear-gradient(180deg, rgba(11, 18, 32, 0.55), rgba(11, 18, 32, 0.92)); }
+#poster-layer[hidden] { display: none; }
+
+h1 { font-size: 7vh; margin: 0; letter-spacing: 0.02em; }
+h2 { font-size: 4.6vh; margin: 0; max-width: 70vw; line-height: 1.25; }
+p { font-size: 3vh; margin: 0; color: var(--muted); }
+
+.logo { width: 18vh; height: 18vh; border-radius: 22%; box-shadow: 0 2vh 6vh rgba(0, 0, 0, 0.45); }
+.logo.small { width: 11vh; height: 11vh; }
+.logo.tiny { width: 5vh; height: 5vh; border-radius: 24%; box-shadow: none; }
+
+.ring { width: 10vh; height: 10vh; border-radius: 50%; border: 0.9vh solid rgba(255, 255, 255, 0.18);
+  border-top-color: var(--accent); animation: spin 0.9s linear infinite; }
+.ring.floating { position: absolute; left: 50%; top: 50%; margin: -5vh 0 0 -5vh; opacity: 0; transition: opacity 0.2s; }
+.ring.floating.on { opacity: 1; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+#osd { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.35s; }
+#osd.on { opacity: 1; }
+.osd-top { position: absolute; left: 0; right: 0; top: 0; padding: 5vh 6vw 10vh; display: flex; align-items: center; gap: 2vw;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0)); font-size: 3.6vh; }
+#osd-title { max-width: 52vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.osd-bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 12vh 6vw 6vh;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0)); }
+#badges { display: flex; gap: 1.2vw; margin-bottom: 2.4vh; flex-wrap: wrap; }
+#badges span { font-size: 2.4vh; padding: 0.6vh 1.2vw; border-radius: 99px; background: rgba(34, 211, 238, 0.18);
+  border: 0.2vh solid rgba(34, 211, 238, 0.55); }
+#bar { display: flex; align-items: center; gap: 2vw; font-size: 2.8vh; font-variant-numeric: tabular-nums; }
+#bar[hidden] { display: none; }
+.track { flex: 1; height: 0.8vh; border-radius: 99px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+#fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--blue), var(--accent)); }
+#live { font-size: 2.6vh; letter-spacing: 0.12em; color: #f87171; }
+
+#toast { position: absolute; top: 6vh; right: 5vw; max-width: 50vw; font-size: 3vh; padding: 1.6vh 2.4vw; border-radius: 2vh;
+  background: rgba(11, 18, 32, 0.88); border: 0.2vh solid rgba(255, 255, 255, 0.14); opacity: 0;
+  transform: translateY(-1vh); transition: opacity 0.3s, transform 0.3s; }
+#toast.on { opacity: 1; transform: none; }

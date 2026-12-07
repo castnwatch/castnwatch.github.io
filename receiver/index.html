@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cast'n Watch</title>
+<link rel="stylesheet" href="receiver.css">
+<script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+</head>
+<body>
+<div id="player-slot"><video id="video" playsinline></video></div>
+<div id="poster-layer"><div id="poster"></div></div>
+
+<section id="idle" class="screen">
+  <img class="logo" src="../favicon.svg" alt="">
+  <h1>Cast'n Watch</h1>
+  <p>Prêt. Choisissez une vidéo sur votre téléphone.</p>
+</section>
+
+<section id="loading" class="screen" hidden>
+  <div class="ring"></div>
+  <h2 id="loading-title"></h2>
+</section>
+
+<section id="error" class="screen" hidden>
+  <img class="logo small" src="../favicon.svg" alt="">
+  <h2 id="error-text"></h2>
+  <p>Essayez une autre qualité ou une autre vidéo depuis votre téléphone.</p>
+</section>
+
+<section id="sleep-done" class="screen" hidden>
+  <img class="logo small" src="../favicon.svg" alt="">
+  <h2>Minuterie terminée</h2>
+  <p>La vidéo est en pause. Reprenez-la depuis votre téléphone.</p>
+</section>
+
+<div id="spinner" class="ring floating"></div>
+
+<div id="osd">
+  <div class="osd-top">
+    <img class="logo tiny" src="../favicon.svg" alt="">
+    <span id="osd-title"></span>
+  </div>
+  <div class="osd-bottom">
+    <div id="badges"></div>
+    <div id="bar"><span id="elapsed"></span><div class="track"><div id="fill"></div></div><span id="total"></span></div>
+    <div id="live" hidden>EN DIRECT</div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="core.js"></script>
+<script src="ui.js"></script>
+<script src="receiver.js"></script>
+</body>
+</html>
