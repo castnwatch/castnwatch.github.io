@@ -145,6 +145,7 @@
     if (sleep.mode !== "timer") return;
     var left = sleep.endsAt - Date.now();
     if (left <= 0) { sleepDone(); return; }
+    if (left < 60000 && !sleep.warned) { sleep.warned = true; ui.sleepSoon(); }
     if (left < 20000) { sleep.fading = true; video.volume = Math.max(0.05, left / 20000); }
   }, 500);
 
