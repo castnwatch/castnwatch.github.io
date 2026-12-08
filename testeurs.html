@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cast'n Watch — Devenir testeur</title>
+<meta name="description" content="Testez Cast'n Watch sur Android avant sa sortie : deux étapes, 14 jours.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+<style>
+  @font-face { font-family: Poppins; font-weight: 600; font-style: normal; src: url(fonts/poppins_semibold.ttf) format("truetype"); font-display: swap; }
+  :root { --bg: #f8fafc; --fg: #0f172a; --muted: #475569; --accent: #2563eb; --card: #ffffff; --line: #e2e8f0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b1220; --fg: #e2e8f0; --muted: #94a3b8; --accent: #93c5fd; --card: #0f172a; --line: #1e293b; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 600; font-size: 1.8rem; line-height: 1.3; margin: 0 0 4px; }
+  h2 { font-size: 1.15rem; margin: 32px 0 8px; color: var(--accent); }
+  h3 { font-size: 1rem; margin: 20px 0 4px; }
+  p, li { color: var(--fg); }
+  .muted { color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-top: 20px; }
+  a { color: var(--accent); }
+  ul, ol { padding-left: 20px; }
+  nav { margin-bottom: 24px; }
+  .steps { list-style: none; padding: 0; counter-reset: step; }
+  .steps li { counter-increment: step; position: relative; padding: 16px 20px 16px 64px; margin-top: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .steps li::before { content: counter(step); position: absolute; left: 18px; top: 16px; width: 30px; height: 30px; border-radius: 50%; background: var(--accent); color: var(--bg); font-weight: 700; text-align: center; line-height: 30px; }
+  .button { display: inline-block; margin: 10px 10px 0 0; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; }
+  .button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="index.html">Cast'n Watch</a> · <a href="support.html">Assistance</a> · <a href="privacy.html">Confidentialité</a></nav>
+  <h1>Devenir testeur</h1>
+  <p class="muted">Cast'n Watch pour Android, avant sa sortie sur Google Play</p>
+
+  <div class="card">
+    Avant de publier une nouvelle application, Google demande qu'au moins 12 personnes la testent pendant
+    14 jours. En rejoignant le test, vous aidez Cast'n Watch à sortir, et vous l'avez avant tout le monde :
+    envoyez les vidéos des sites web sur votre TV (Chromecast, Google TV, TV DLNA, box), sans compte et sans
+    publicité. C'est gratuit.
+  </div>
+
+  <h2>Comment participer</h2>
+  <p class="muted">Il faut un téléphone ou une tablette Android et un compte Google. Utilisez le même compte
+    Google aux deux étapes, celui de Google Play sur votre téléphone.</p>
+  <ol class="steps">
+    <li><strong>Rejoignez le groupe des testeurs.</strong> Ouvrez le lien, puis touchez «&nbsp;Rejoindre le
+      groupe&nbsp;». Vous recevrez au plus quelques e-mails sur le test.<br>
+      <a class="button" href="https://groups.google.com/g/castnwatch-testeurs">Rejoindre le groupe</a></li>
+    <li><strong>Inscrivez-vous au test.</strong> Touchez «&nbsp;Devenir testeur&nbsp;» sur la page de Google Play.
+      Si la page dit que l'application n'est pas disponible, attendez quelques minutes après l'étape 1 et
+      réessayez.<br>
+      <a class="button" href="https://play.google.com/apps/testing/com.castnwatch.app">S'inscrire au test</a></li>
+    <li><strong>Installez Cast'n Watch</strong> depuis Google Play sur votre téléphone.<br>
+      <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.castnwatch.app">Ouvrir dans Google Play</a></li>
+  </ol>
+
+  <h2>Ce qu'on vous demande</h2>
+  <ul>
+    <li><strong>Gardez l'application installée au moins 14 jours</strong>, et ne quittez pas le test pendant
+      ce temps : chaque départ peut remettre le compteur de Google à zéro.</li>
+    <li>Ouvrez-la de temps en temps, idéalement pour envoyer une vidéo sur votre TV.</li>
+    <li>Un souci, une idée ? Dans l'application : Réglages → <em>Signaler un problème</em>, ou un e-mail à
+      <a href="mailto:castnwatch.support@gmail.com">castnwatch.support@gmail.com</a>.</li>
+  </ul>
+  <p>Les notes et avis publics sur Google Play ne sont pas possibles pendant le test, et ne sont jamais demandés
+    en échange de la participation.</p>
+
+  <h2>Questions</h2>
+  <h3>Qui voit mon adresse e-mail ?</h3>
+  <p>Seul l'éditeur de Cast'n Watch voit la liste des membres du groupe. Les autres testeurs ne la voient pas.
+    Voir la <a href="privacy.html">politique de confidentialité</a>.</p>
+  <h3>Et sur iPhone ?</h3>
+  <p>Le test porte pour l'instant sur Android. La version iPhone arrivera sur l'App Store.</p>
+  <h3>Comment quitter le test ?</h3>
+  <p>Après les 14 jours, quand vous voulez : sur la page «&nbsp;S'inscrire au test&nbsp;», touchez «&nbsp;Quitter le
+    programme&nbsp;», puis quittez le groupe. Vous pouvez garder l'application : elle passera à la version publique
+    à sa sortie.</p>
+
+  <p class="muted" style="margin-top:32px">Merci pour votre aide !</p>
+</main>
+</body>
+</html>
