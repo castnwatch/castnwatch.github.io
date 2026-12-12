@@ -8,6 +8,7 @@
  * - hlsFormatOf: tells the Cast player whether an HLS stream is made of
  *   MPEG-TS, fMP4 or AAC segments; it can't guess fMP4 and fails without it.
  * - settings: the sender's settings, checked and clamped.
+ * - restSince, restAction: a TV left alone darkens, then closes the app.
  */
 (function (root) {
   "use strict";
@@ -38,6 +39,12 @@
     if ("rate" in raw) out.rate = clamp(raw.rate, 0.5, 2, out.rate);
     if ("subtitleScale" in raw) out.subtitleScale = clamp(raw.subtitleScale, 0.75, 2, out.subtitleScale);
     return out;
+  }
+
+  /** True when [a] and [b] are the same settings (mergeSettings), whatever else they hold. */
+  function sameSettings(a, b) {
+    for (var key in DEFAULTS) if (a[key] !== b[key]) return false;
+    return true;
   }
 
   /** True when the settings need the Web Audio graph (anything but plain sound). */
@@ -219,9 +226,41 @@
     return h > 0 ? h + ":" + pad(m) + ":" + pad(sec) : m + ":" + pad(sec);
   }
 
+  /* ---------- a TV left alone ---------- */
+
+  // Asleep in front of it: the sleep timer's message goes almost black after a
+  // minute, and a video left alone closes the app after 20 minutes (Google's
+  // checklist, for a pause), so the Chromecast goes back to its own screen.
+  var DIM_AFTER_MS = 60 * 1000;
+  var STOP_AFTER_MS = 20 * 60 * 1000;
+
+  /**
+   * When the video was left alone, at [now]: 0 while it plays. The clock starts
+   * when it is [paused] or the sleep timer [sleepEnded] it, and starts again when
+   * the phone [touched] it (a seek, a setting).
+   */
+  function restSince(since, now, paused, sleepEnded, touched) {
+    if (!paused && !sleepEnded) return 0;
+    return touched || !since ? now : since;
+  }
+
+  /**
+   * What the TV does about a video left alone since [since] (restSince): "stop"
+   * (the app closes), "dim" (the screen almost black, only after the sleep
+   * timer [sleepEnded] it) or "".
+   */
+  function restAction(now, since, sleepEnded) {
+    if (!since) return "";
+    var alone = now - since;
+    if (alone >= STOP_AFTER_MS) return "stop";
+    if (sleepEnded && alone >= DIM_AFTER_MS) return "dim";
+    return "";
+  }
+
   var api = {
     DEFAULTS: DEFAULTS,
     mergeSettings: mergeSettings,
+    sameSettings: sameSettings,
     needsAudioGraph: needsAudioGraph,
     dbToGain: dbToGain,
     SoundFx: SoundFx,
@@ -231,6 +270,8 @@
     segmentFormatOf: segmentFormatOf,
     hlsFormatOf: hlsFormatOf,
     formatTime: formatTime,
+    restSince: restSince,
+    restAction: restAction,
   };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.CnwCore = api;

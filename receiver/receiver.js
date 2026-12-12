@@ -5,9 +5,10 @@
  *
  *  app → TV
  *   {type:"settings", settings:{normalize, voice, boostDb, rate, subtitleScale}}
+ *     hello:true beside them: the phone sent them by itself (it connects, it comes back), nobody chose them
  *   {type:"sleep", minutes:N} | {type:"sleep", atEnd:true} | {type:"sleep", off:true}
  *   {type:"audioTrack", id}   {type:"textTrack", id}  (id null: subtitles off)
- *   {type:"get"}              → a status
+ *   {type:"get"}              → a status, to that phone only
  *  A LOAD may carry customData {cnw:{settings, corsFallbackUrl}}: the same
  *  video through the phone's relay, which lets the TV read the sound (CORS).
  *
@@ -18,6 +19,12 @@
  *
  * sound.reason when not available: "cors" (the video's site doesn't let the
  * TV read its sound and no relay copy came) or "webaudio" (this TV can't).
+ *
+ * A TV left alone: the sleep timer's message goes almost black a minute after
+ * it came, and after 20 minutes of pause (the timer's end pauses too), or 20
+ * minutes after the timer ended the video, the receiver closes itself
+ * (context.stop): the phones' session ends, they keep where the video was for
+ * « Reprendre », and the Chromecast goes back to its own screen.
  */
 (function () {
   "use strict";
@@ -43,6 +50,8 @@
   var played = false;          // the media now loaded has started
   var current = null;          // {request, hls, format, retried}
   var sleep = { mode: "off", endsAt: 0, fading: false };
+  // A video left alone (core.restSince): since when, whether the sleep timer ended it, the app closing.
+  var rest = { since: 0, sleepEnded: false, stopping: false };
 
   /* ---------- messages ---------- */
 
@@ -102,6 +111,10 @@
 
   /* ---------- sound ---------- */
 
+  function applyRate() {
+    try { if (player.getPlaybackRate() !== settings.rate) player.setPlaybackRate(settings.rate); } catch (e) { video.playbackRate = settings.rate; }
+  }
+
   function applySettings(next, announce) {
     var before = settings;
     settings = next;
@@ -109,7 +122,7 @@
       try { fx.attach(); } catch (e) { fxBroken = true; reportError("sound", "webaudio", e && e.message); }
     }
     fx.apply(settings);
-    try { if (player.getPlaybackRate() !== settings.rate) player.setPlaybackRate(settings.rate); } catch (e) { video.playbackRate = settings.rate; }
+    applyRate();
     ui.setSubtitleScale(settings.subtitleScale);
     if (announce) ui.announceChanges(before, settings, soundState());
     ui.setBadges(settings, soundState(), sleepState());
@@ -118,6 +131,8 @@
   /* ---------- sleep timer ---------- */
 
   function setSleep(message) {
+    // A new choice: the last timer's end no longer darkens the screen.
+    rest.sleepEnded = false;
     sleep.fading = false;
     video.volume = 1;
     if (message.off) sleep = { mode: "off", endsAt: 0, fading: false };
@@ -138,24 +153,67 @@
     ui.setBadges(settings, soundState(), sleepState());
     send({ type: "sleepDone" });
     status();
+    // Its minute before the dark starts now, even for a video already paused.
+    rest.sleepEnded = true;
+    restCheck(true);
   }
 
-  // Fades the sound over the last 20 seconds, then pauses.
+  // Counts the badge's minutes down, fades the sound over the last 20 seconds, then pauses.
   setInterval(function () {
     if (sleep.mode !== "timer") return;
     var left = sleep.endsAt - Date.now();
     if (left <= 0) { sleepDone(); return; }
+    // The minutes as the badge rounds them, so it is redrawn just when its text changes.
+    var state = sleepState();
+    var min = Math.max(1, Math.round(state.remainingSec / 60));
+    if (min !== sleep.shownMin) { sleep.shownMin = min; ui.setBadges(settings, soundState(), state); }
     if (left < 60000 && !sleep.warned) { sleep.warned = true; ui.sleepSoon(); }
     if (left < 20000) { sleep.fading = true; video.volume = Math.max(0.05, left / 20000); }
   }, 500);
 
+  /* ---------- a TV left alone ---------- */
+
+  function isPaused() {
+    try { return player.getPlayerState() === messages.PlayerState.PAUSED; } catch (e) { return false; }
+  }
+
+  // [touched]: the phone did something (a seek, a setting): the clock starts again.
+  function restCheck(touched) {
+    if (rest.stopping) return;
+    var now = Date.now();
+    rest.since = core.restSince(rest.since, now, isPaused(), rest.sleepEnded, touched);
+    var action = core.restAction(now, rest.since, rest.sleepEnded);
+    ui.dim(action === "dim");
+    if (action === "stop") {
+      // Once: the framework tears the page down.
+      rest.stopping = true;
+      context.stop();
+    }
+  }
+
+  /** It plays again, or another video comes: nothing is left alone any more. */
+  function restOver() {
+    rest.since = 0;
+    rest.sleepEnded = false;
+    ui.dim(false);
+  }
+
+  // The player's state, asked: a pause may come from the phone, the TV's remote or the timer's end.
+  setInterval(function () { restCheck(false); }, 1000);
+
   /* ---------- loading ---------- */
 
+  // Six seconds for the whole answer, body included: a host that stalls, or a
+  // stream that never ends, must not keep the TV on the loading screen.
   function fetchText(url) {
-    return fetch(url, { credentials: "omit" }).then(function (r) {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return r.text();
-    });
+    var abort = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = setTimeout(function () { if (abort) abort.abort(); }, 6000);
+    return fetch(url, { credentials: "omit", signal: abort ? abort.signal : undefined })
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.text();
+      })
+      .then(function (text) { clearTimeout(timer); return text; }, function (e) { clearTimeout(timer); throw e; });
   }
 
   /** True when the TV may read [url]'s data (CORS), which Web Audio needs. */
@@ -194,6 +252,7 @@
     var dash = core.isDash(media.contentType, url);
     played = false;
     current = { request: request, hls: hls, format: null, retried: !!custom.retried };
+    restOver();
     ui.showLoading(media.metadata);
 
     // Streams play through Media Source: the page reads every segment itself, so
@@ -234,6 +293,8 @@
     return prepare(request).then(function (req) {
       applySettings(settings, false);
       status();
+      // The speed set above only reached the video before: the request carries it to the new one.
+      req.playbackRate = settings.rate;
       return req;
     }).catch(function (e) {
       ui.showError("Cette vidéo ne peut pas être lue sur la TV.");
@@ -274,20 +335,45 @@
   });
 
   player.addEventListener(E.PLAYER_LOAD_COMPLETE, function () {
+    // A media element goes back to ×1 with each new video.
+    applyRate();
     status();
   });
 
+  function playerIdle() {
+    try { return player.getPlayerState() === messages.PlayerState.IDLE; } catch (e) { return true; }
+  }
+
   player.addEventListener(E.MEDIA_FINISHED, function (event) {
-    if (event && event.endedReason && event.endedReason !== "END_OF_STREAM") return;
-    if (sleep.mode === "end") sleepDone();
+    var reason = event && event.endedReason;
+    if (!reason || reason === "END_OF_STREAM") {
+      if (sleep.mode === "end") { sleepDone(); return; }
+      // The video before, ending while the next one is still being prepared: its loading screen stays.
+      if (!played) return;
+    } else if (reason !== "STOPPED" && reason !== "SENDER_STOPPED") {
+      return;          // an error has its message, an interruption its new video
+    }
+    // Ended or stopped (SENDER_STOPPED is how recent frameworks name the phone's
+    // stop), and nothing follows: back to the idle screen. The next video of a
+    // list is given two seconds to come first.
+    // From then on, closing the idle app is the framework's own.
+    var was = current;
+    setTimeout(function () { if (current === was && playerIdle()) { restOver(); ui.showIdle(); } }, 2000);
   });
 
   // Tracks the HLS/DASH manifest named appear a moment after load completes.
   player.addEventListener(E.PLAYING, function () {
     played = true;
+    restOver();
     ui.hideError();
     setTimeout(status, 300);
   });
+
+  // A seek from the phone or the TV's remote, the video staying paused: someone is there.
+  if (E.REQUEST_SEEK) player.addEventListener(E.REQUEST_SEEK, function () { restCheck(true); });
+  // Play asked after the sleep timer: the screen lights up at once, however long the video takes to
+  // start again. Should it never start, the dark comes back a minute later.
+  if (E.REQUEST_PLAY) player.addEventListener(E.REQUEST_PLAY, function () { restCheck(true); });
 
   /* ---------- custom messages ---------- */
 
@@ -295,9 +381,14 @@
     var m = event.data;
     if (typeof m === "string") { try { m = JSON.parse(m); } catch (e) { return; } }
     if (!m || typeof m !== "object") return;
+    var touched = true;
     switch (m.type) {
       case "settings":
-        applySettings(core.mergeSettings(settings, m.settings), true);
+        var next = core.mergeSettings(settings, m.settings);
+        // Each phone sends its settings by itself as it connects or comes back: only a change says
+        // someone is there, and not the one a phone marks as its own (hello: two phones, other settings).
+        touched = m.hello !== true && !core.sameSettings(settings, next);
+        applySettings(next, true);
         break;
       case "sleep":
         setSleep(m);
@@ -313,7 +404,10 @@
       default:
         return;
     }
-    status(event.senderId);
+    // A change concerns every phone on the session; a question, the one that asked.
+    // A change also says someone is there; a question doesn't (a phone asks by itself as it connects).
+    if (m.type === "get") status(event.senderId);
+    else { status(); restCheck(touched); }
   });
 
   /* ---------- start ---------- */
@@ -328,7 +422,10 @@
     document.getElementById("player-slot").appendChild(document.createElement("cast-media-player"));
   }
 
-  ui.bindVideo(video, player);
+  // After a stall the framework keeps the video waiting until autoResumeDuration is buffered.
+  ui.bindVideo(video, function () {
+    try { return player.getPlayerState() === messages.PlayerState.BUFFERING; } catch (e) { return false; }
+  });
   ui.showIdle();
   context.start({
     playbackConfig: playbackConfig,

@@ -8,7 +8,8 @@
  *  - over the video: a play/pause/seek sign in the middle, and on pause, seek
  *    or start a bar with the title, settings in use, progress, time left and
  *    when it ends;
- *  - message: an error or the end of the sleep timer;
+ *  - message: an error or the end of the sleep timer, which goes almost
+ *    black a minute later (dim);
  *  - toasts: a setting changed from the phone.
  *
  * It builds its own markup (mount), so the receiver page and the test bench
@@ -97,7 +98,10 @@
       '</div>' +
     '</div>' +
 
-    '<div id="toast"><span id="toast-icon"></span><span id="toast-text"></span></div>';
+    '<div id="toast"><span id="toast-icon"></span><span id="toast-text"></span></div>' +
+
+    // Over everything, the video included: the sleep timer's message, almost black.
+    '<div id="night"></div>';
 
   var screens = ["idle", "loading", "message"];
   var osdTimer = 0, toastTimer = 0, centerTimer = 0, seekTimer = 0, bufferTimer = 0;
@@ -128,10 +132,13 @@
 
   function show(name) {
     screens.forEach(function (s) { $(s).hidden = s !== name; });
+    // A new screen comes in full light.
+    $("night").classList.remove("on");
     // The video's picture stays behind the loading and message screens only.
     $("backdrop").hidden = !name || name === "idle" || !$("poster").style.backgroundImage;
     if (name) {
       $("osd").classList.remove("on");
+      clearTimeout(bufferTimer);
       $("buffering").classList.remove("on");
       $("center").classList.remove("on");
     }
@@ -179,9 +186,11 @@
   function updateProgress() {
     if (!video) return;
     var d = video.duration, t = video.currentTime;
-    var finite = isFinite(d) && d > 0;
+    // The Cast player gives a live DASH stream 2^32 seconds, not Infinity.
+    var live = d === Infinity || d >= 4294967296;
+    var finite = isFinite(d) && d > 0 && !live;
     $("bar").hidden = !finite;
-    $("live").hidden = finite || d !== Infinity;
+    $("live").hidden = !live;
     if (!finite) return;
     var pct = Math.min(100, (t / d) * 100);
     $("fill").style.width = pct + "%";
@@ -290,6 +299,12 @@
     /** The last minute of the sleep timer: said once, so it doesn't come as a surprise. */
     sleepSoon: function () { toast("La vidéo se met en pause dans 1 min", "moon"); },
 
+    /** The screen almost black ([on]), or back to full light: the sleep timer's message a minute on. */
+    dim: function (on) {
+      mount();
+      $("night").classList.toggle("on", !!on);
+    },
+
     setBadges: function (settings, sound, sleep) {
       rate = settings.rate;
       var box = $("badges");
@@ -303,10 +318,12 @@
       updateProgress();
     },
 
-    bindVideo: function (element) {
+    /** [holding], if given, says whether the player itself keeps the video waiting to buffer more. */
+    bindVideo: function (element, holding) {
       mount();
       video = element;
       var started = false;
+      var holdTimer = 0;
       video.addEventListener("loadstart", function () { started = false; });
       video.addEventListener("playing", function () {
         show(null);
@@ -328,8 +345,19 @@
       video.addEventListener("waiting", function () {
         // A short stall needs no spinner.
         clearTimeout(bufferTimer);
+        clearTimeout(holdTimer);
         bufferTimer = setTimeout(function () { $("buffering").classList.add("on"); }, 700);
       });
+      // Data came back while paused: no "playing" follows to take the spinner away.
+      // While the player itself still keeps the video waiting for more, the spinner
+      // stays; that may end without any event (a pause in between), so it is asked again.
+      function dataBack() {
+        clearTimeout(holdTimer);
+        if (holding && holding()) { holdTimer = setTimeout(dataBack, 1000); return; }
+        clearTimeout(bufferTimer);
+        $("buffering").classList.remove("on");
+      }
+      video.addEventListener("canplay", dataBack);
       video.addEventListener("seeking", function () {
         var to = video.currentTime;
         if (started) seekSign(to - lastTime, to);
@@ -348,7 +376,7 @@
       video.addEventListener("progress", function () { if ($("osd").classList.contains("on")) updateProgress(); });
       video.addEventListener("durationchange", updateProgress);
       video.addEventListener("ratechange", function () { rate = video.playbackRate || 1; });
-      video.addEventListener("emptied", function () { $("buffering").classList.remove("on"); });
+      video.addEventListener("emptied", function () { clearTimeout(bufferTimer); $("buffering").classList.remove("on"); });
       video.addEventListener("ended", function () { $("osd").classList.remove("on"); $("center").classList.remove("on"); });
     },
 
