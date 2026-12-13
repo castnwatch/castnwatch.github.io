@@ -145,11 +145,13 @@
     ui.setBadges(settings, soundState(), sleepState());
   }
 
-  function sleepDone() {
+  // [atEnd]: the choice was « Fin de la vidéo » and the video has ended; otherwise the timer ran out and pauses it.
+  // The screen says which: an ended video is not « en pause », and cannot be resumed.
+  function sleepDone(atEnd) {
     sleep = { mode: "off", endsAt: 0, fading: false };
     try { player.pause(); } catch (e) { video.pause(); }
     video.volume = 1;
-    ui.showSleepDone();
+    ui.showSleepDone(!!atEnd);
     ui.setBadges(settings, soundState(), sleepState());
     send({ type: "sleepDone" });
     status();
@@ -162,7 +164,7 @@
   setInterval(function () {
     if (sleep.mode !== "timer") return;
     var left = sleep.endsAt - Date.now();
-    if (left <= 0) { sleepDone(); return; }
+    if (left <= 0) { sleepDone(false); return; }
     // The minutes as the badge rounds them, so it is redrawn just when its text changes.
     var state = sleepState();
     var min = Math.max(1, Math.round(state.remainingSec / 60));
@@ -297,7 +299,7 @@
       req.playbackRate = settings.rate;
       return req;
     }).catch(function (e) {
-      ui.showError("Cette vidéo ne peut pas être lue sur la TV.");
+      ui.showError(false);
       var error = new messages.ErrorData(messages.ErrorType.LOAD_FAILED);
       error.reason = messages.ErrorReason ? messages.ErrorReason.INVALID_REQUEST : undefined;
       error.customData = { cnw: { code: e && e.message } };
@@ -331,7 +333,8 @@
     var code = event.detailedErrorCode;
     if (retryOtherFormat()) return;
     reportError(played ? "playback" : "load", code, event.reason || (event.error && event.error.message));
-    ui.showError(played ? "La lecture s'est interrompue." : "Cette vidéo ne peut pas être lue sur la TV.");
+    // A video that was playing was cut (« relancez »); one that never started cannot be read here (ui.js has the words).
+    ui.showError(played);
   });
 
   player.addEventListener(E.PLAYER_LOAD_COMPLETE, function () {
@@ -347,7 +350,7 @@
   player.addEventListener(E.MEDIA_FINISHED, function (event) {
     var reason = event && event.endedReason;
     if (!reason || reason === "END_OF_STREAM") {
-      if (sleep.mode === "end") { sleepDone(); return; }
+      if (sleep.mode === "end") { sleepDone(true); return; }
       // The video before, ending while the next one is still being prepared: its loading screen stays.
       if (!played) return;
     } else if (reason !== "STOPPED" && reason !== "SENDER_STOPPED") {
@@ -407,7 +410,12 @@
     // A change concerns every phone on the session; a question, the one that asked.
     // A change also says someone is there; a question doesn't (a phone asks by itself as it connects).
     if (m.type === "get") status(event.senderId);
-    else { status(); restCheck(touched); }
+    else {
+      status();
+      restCheck(touched);
+      // Someone is there: during a pause, the whole bar comes back for a few seconds.
+      if (touched) ui.wake();
+    }
   });
 
   /* ---------- start ---------- */

@@ -8,6 +8,8 @@
  * - hlsFormatOf: tells the Cast player whether an HLS stream is made of
  *   MPEG-TS, fMP4 or AAC segments; it can't guess fMP4 and fails without it.
  * - settings: the sender's settings, checked and clamped.
+ * - formatTime, seekLabel: a position, a jump, as the TV writes them.
+ * - rateLabel, boostLabel, subtitleLabel: a setting, in the words of the phone's sheet.
  * - restSince, restAction: a TV left alone darkens, then closes the app.
  */
 (function (root) {
@@ -226,6 +228,37 @@
     return h > 0 ? h + ":" + pad(m) + ":" + pad(sec) : m + ":" + pad(sec);
   }
 
+  /**
+   * What a jump of [delta] seconds, landing at [to], shows on the TV: by how much up to a
+   * minute ("+10 s", "−30 s"), where to beyond ("12:34"): nobody works out "+347 s".
+   * A no-break space before the unit.
+   */
+  function seekLabel(delta, to) {
+    var by = Math.round(Math.abs(delta));
+    if (by > 60) return formatTime(to);
+    return (delta >= 0 ? "+" : "\u2212") + by + "\u00a0s";
+  }
+
+  /* ---------- the phone's words ---------- */
+
+  // A setting is chosen on the phone and confirmed on the TV: the same words on both, or
+  // one wonders whether it is the same setting. These are those of the sheet « Son et lecture ».
+
+  /** A speed: "1,25×". */
+  function rateLabel(rate) {
+    return String(Math.round(rate * 100) / 100).replace(".", ",") + "\u00d7";
+  }
+
+  /** « Volume + »: "normal", "fort" (6 dB), "très fort" (12 dB). */
+  function boostLabel(db) {
+    return db >= 9 ? "très fort" : db > 0 ? "fort" : "normal";
+  }
+
+  /** A subtitle size, for a scale of 0.75 to 2. */
+  function subtitleLabel(scale) {
+    return scale < 0.9 ? "Petits" : scale < 1.1 ? "Normaux" : scale < 1.4 ? "Grands" : scale < 1.75 ? "Très grands" : "Énormes";
+  }
+
   /* ---------- a TV left alone ---------- */
 
   // Asleep in front of it: the sleep timer's message goes almost black after a
@@ -270,6 +303,10 @@
     segmentFormatOf: segmentFormatOf,
     hlsFormatOf: hlsFormatOf,
     formatTime: formatTime,
+    seekLabel: seekLabel,
+    rateLabel: rateLabel,
+    boostLabel: boostLabel,
+    subtitleLabel: subtitleLabel,
     restSince: restSince,
     restAction: restAction,
   };

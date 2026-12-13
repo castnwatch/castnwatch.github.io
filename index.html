@@ -5,77 +5,156 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cast'n Watch — Vos vidéos du web sur la TV</title>
 <meta name="description" content="Cast'n Watch envoie les vidéos du web et du téléphone sur Chromecast, Google TV, Apple TV et les Smart TV DLNA.">
+<link rel="canonical" href="https://castnwatch.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cast'n Watch">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Cast'n Watch — Vos vidéos du web sur la TV">
+<meta property="og:description" content="Cast'n Watch envoie les vidéos du web et du téléphone sur Chromecast, Google TV, Apple TV et les Smart TV DLNA.">
+<meta property="og:url" content="https://castnwatch.github.io/">
+<meta property="og:image" content="https://castnwatch.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cast'n Watch&nbsp;: vos vidéos du web sur la TV">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+<!-- The title's font, asked for at once: without this the title is drawn in the system font first, then redrawn. -->
+<link rel="preload" href="fonts/poppins_semibold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: Poppins; font-weight: 600; font-style: normal; src: url(fonts/poppins_semibold.ttf) format("truetype"); font-display: swap; }
+  /* Latin letters only, as WOFF2 (17 KB); the full TTF stays as the fallback (the TV's receiver page uses it too). */
+  @font-face { font-family: Poppins; font-weight: 600; font-style: normal; src: url(fonts/poppins_semibold.woff2) format("woff2"), url(fonts/poppins_semibold.ttf) format("truetype"); font-display: swap; }
   :root { --bg: #f8fafc; --fg: #0f172a; --muted: #475569; --accent: #2563eb; --card: #ffffff; --line: #e2e8f0; }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #0b1220; --fg: #e2e8f0; --muted: #94a3b8; --accent: #93c5fd; --card: #0f172a; --line: #1e293b; }
   }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 64px; }
-  h1 { font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 600; font-size: 2rem; line-height: 1.2; margin: 0; }
-  .brand { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; }
-  .brand img { display: block; flex: none; border-radius: 13px; }
+  /* 1rem, not 16px: the text follows the font size chosen in the browser, like the headings. */
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  /* The same header on every page: the icon and the name lead home, then the two pages people look for.
+     Every link is at least 44 px high, for a finger. */
+  .site-header { max-width: 760px; margin: 0 auto; padding: 8px 16px 0; font-size: 0.9375rem; }
+  /* One line down to a 360 px wide phone; on a narrower one the two pages go under the name, together. */
+  .site-header nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 8px; margin-right: -5px; }
+  .site-header a { display: inline-block; padding: 11px 5px; text-decoration: none; }
+  .site-header .home { display: inline-flex; align-items: center; gap: 6px; padding-left: 0; padding-right: 0; color: var(--fg); font-weight: 600; }
+  .site-header .home img { display: block; flex: none; }
+  .site-header .pages { display: flex; margin-left: -5px; }
+  .site-header a[aria-current="page"]:not(.home) { color: var(--fg); box-shadow: inset 0 -2px 0 var(--accent); }
+  main { max-width: 760px; margin: 0 auto; padding: 8px 16px 40px; }
+  h1 { font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 600; font-size: 1.8rem; line-height: 1.3; margin: 0; }
   h2 { font-size: 1.15rem; margin: 32px 0 8px; color: var(--accent); }
   p, li { color: var(--fg); }
   .muted { color: var(--muted); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-top: 20px; }
   a { color: var(--accent); }
   ul { padding-left: 20px; }
+  /* The navy of the store listings, with their slogan: what a visitor coming from a store sees first. */
+  .hero { padding: 28px 20px 20px; border-radius: 16px;
+    background: radial-gradient(120% 100% at 100% 100%, rgba(37, 99, 235, 0.6), rgba(37, 99, 235, 0) 60%), linear-gradient(160deg, #0a1a44, #0b2a6f 55%, #0e2f86); }
+  .hero h1 { color: #ffffff; }
+  .hero h1 span { display: block; color: #67e8f9; }
+  .hero .lead { margin: 10px 0 0; color: #dbe6ff; }
   .get h2 { margin: 0 0 4px; }
   .get p { margin: 0; }
   .stores { list-style: none; padding: 0; margin: 0; }
   .stores li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 14px 0 0; margin-top: 14px; border-top: 1px solid var(--line); }
   .button { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--accent); color: var(--bg); font-weight: 600; text-decoration: none; }
+  /* Three pictures of the store series. Side by side on a wide screen; on a phone they slide sideways,
+     one and a bit showing, so the page stays short and the next picture is seen. */
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 12px 0 0; }
+  .shots figure { margin: 0; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 14px; }
+  .shots figcaption { margin-top: 8px; font-size: 0.95rem; line-height: 1.5; }
+  @media (max-width: 600px) {
+    .shots { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; margin: 12px -16px 0; padding: 0 16px 8px; }
+    .shots figure { flex: 0 0 68%; scroll-snap-align: start; }
+  }
+  .credit { margin: 8px 0 0; font-size: 0.85rem; }
+  /* Links one under the other: each a full finger high. */
+  .links a { display: inline-block; padding: 10px 0; }
+  .site-footer { max-width: 760px; margin: 0 auto; padding: 0 16px 48px; }
+  .site-footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
 </style>
 </head>
 <body>
+<header class="site-header">
+  <nav aria-label="Menu">
+    <a class="home" href="index.html" aria-current="page"><img src="favicon.svg" width="24" height="24" alt="">Cast'n Watch</a>
+    <span class="pages">
+      <a href="support.html">Assistance</a>
+      <a href="privacy.html">Confidentialité</a>
+    </span>
+  </nav>
+</header>
 <main>
-  <header class="brand">
-    <img src="apple-touch-icon.png" width="56" height="56" alt="">
-    <h1>Cast'n Watch</h1>
-  </header>
-  <p class="muted">Vos vidéos du web et du téléphone sur la TV, pour Android et iPhone.</p>
+  <section class="hero" aria-labelledby="slogan">
+    <h1 id="slogan">Vos vidéos du web <span>sur la TV</span></h1>
+    <p class="lead">Cast'n Watch envoie les vidéos du web et du téléphone sur la TV. Pour Android et iPhone.</p>
 
-  <section class="card get" aria-labelledby="obtenir">
-    <h2 id="obtenir">Obtenir l'application</h2>
-    <p class="muted">Gratuite, sans compte et sans publicité.</p>
-    <ul class="stores">
-      <li><span><strong>Android</strong><br>Test en cours sur Google&nbsp;Play</span>
-        <a class="button" href="testeurs.html">Devenir testeur</a></li>
-      <li><span><strong>iPhone</strong><br>Bientôt sur l'App&nbsp;Store</span></li>
-    </ul>
+    <section class="card get" aria-labelledby="obtenir">
+      <h2 id="obtenir">Obtenir l'application</h2>
+      <p class="muted">Gratuite, sans compte et sans publicité.</p>
+      <ul class="stores">
+        <li><span><strong>Android</strong><br>Test en cours sur Google&nbsp;Play</span>
+          <a class="button" href="testeurs.html">Devenir testeur</a></li>
+        <li><span><strong>iPhone</strong><br>Bientôt sur l'App&nbsp;Store</span></li>
+      </ul>
+    </section>
   </section>
 
   <div class="card">
-    Ouvrez un site dans le navigateur de Cast'n Watch et lancez la vidéo : l'application la repère, et vous la
+    Ouvrez un site dans le navigateur de Cast'n Watch et lancez la vidéo&nbsp;: l'application la repère, et vous la
     diffusez en un geste sur votre Chromecast, votre Google TV, votre Apple TV ou votre Smart TV DLNA. Un bloqueur
     de publicités et de popups est intégré.
   </div>
 
-  <h2>Fonctionnalités</h2>
-  <ul>
-    <li>Détection automatique des vidéos des pages (HLS/m3u8, MP4, TS, MKV, WebM), choix de la qualité.</li>
-    <li>Diffusion vers Chromecast, Google TV, téléviseurs DLNA/UPnP et AirPlay, avec liste de lecture.</li>
-    <li>Relais par le téléphone pour les vidéos qu'une TV ne peut pas lire seule, adaptation des flux HLS pour les TV DLNA.</li>
-    <li>Lecteur intégré, vidéos du téléphone, onglets, navigation privée, favoris et historique.</li>
-  </ul>
+  <h2 id="fonctionnalites">Fonctionnalités</h2>
+  <div class="shots" role="group" aria-labelledby="fonctionnalites" tabindex="0">
+    <figure>
+      <img src="img/apercu-videos.webp" width="540" height="960" loading="lazy" decoding="async"
+           alt="Capture de l'application&nbsp;: la liste des vidéos détectées sur une page, chacune avec son image, sa durée et le bouton Diffuser.">
+      <figcaption><strong>Les vidéos de la page, prêtes à diffuser.</strong> L'application les repère dès que vous
+        les lancez, avec leur image et leur durée&#8239;; les publicités et les aperçus sont ignorés.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/apercu-tv.webp" width="540" height="960" loading="lazy" decoding="async"
+           alt="Capture de l'application&nbsp;: le choix de la TV, avec les appareils trouvés sur le Wi‑Fi.">
+      <figcaption><strong>Votre TV, trouvée toute seule.</strong> Chromecast, Google TV, Apple TV ou Smart TV
+        DLNA&nbsp;: les appareils de votre Wi‑Fi apparaissent sans rien configurer.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/apercu-liste.webp" width="540" height="960" loading="lazy" decoding="async"
+           alt="Capture de l'application&nbsp;: les commandes de la diffusion en cours et la liste de lecture.">
+      <figcaption><strong>Une liste de lecture pour la TV.</strong> Ajoutez des vidéos, même sans TV connectée&nbsp;:
+        sur la TV, elles s'enchaînent toutes seules (sur iPhone, tant que l'application reste
+        ouverte).</figcaption>
+    </figure>
+  </div>
+  <p class="muted credit">Images des captures&nbsp;: «&nbsp;Sintel&nbsp;» et «&nbsp;Tears of Steel&nbsp;», © Blender Foundation,
+    licence <a href="https://creativecommons.org/licenses/by/3.0/deed.fr">CC BY 3.0</a>.</p>
+
+  <p><strong>Et aussi&nbsp;:</strong> lecteur intégré, vidéos du téléphone, onglets, navigation privée, favoris et
+    historique.</p>
+  <p><strong>À savoir&nbsp;:</strong> YouTube et les plateformes de streaming payantes (contenus protégés par DRM) ne
+    sont pas pris en charge.</p>
+  <p class="muted"><strong>Détails techniques&nbsp;:</strong> vidéos HLS/m3u8, MP4, TS, MKV et WebM, avec choix de la
+    qualité&#8239;; diffusion vers Chromecast, Google TV, téléviseurs DLNA/UPnP et AirPlay&#8239;; relais par le
+    téléphone pour les vidéos qu'une TV ne peut pas lire seule, adaptation des flux HLS pour les TV DLNA.</p>
 
   <h2>Liens</h2>
-  <ul>
+  <ul class="links">
     <li><a href="support.html">Assistance et questions fréquentes</a></li>
     <li><a href="privacy.html">Politique de confidentialité</a></li>
     <li><a href="support.html#mentions">Mentions légales</a></li>
   </ul>
-
-  <p class="muted">Chromecast, Google TV et Google Play sont des marques de Google LLC ; AirPlay, Apple TV et
-    App Store sont des marques d'Apple Inc. Cast'n Watch n'est affilié ni à Google ni à Apple.</p>
 </main>
+<footer class="site-footer">
+  <p>Chromecast, Google TV et Google Play sont des marques de Google LLC&#8239;; AirPlay, Apple TV et
+    App Store sont des marques d'Apple Inc. Cast'n Watch n'est affilié ni à Google ni à Apple.</p>
+</footer>
 </body>
 </html>

@@ -4,152 +4,256 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cast'n Watch — Politique de confidentialité</title>
+<meta name="description" content="Politique de confidentialité de Cast'n Watch&nbsp;: ni compte, ni serveur, ni publicité, ni pisteur. Ce que l'application enregistre reste sur votre téléphone.">
+<link rel="canonical" href="https://castnwatch.github.io/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cast'n Watch">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Cast'n Watch — Politique de confidentialité">
+<meta property="og:description" content="Politique de confidentialité de Cast'n Watch&nbsp;: ni compte, ni serveur, ni publicité, ni pisteur. Ce que l'application enregistre reste sur votre téléphone.">
+<meta property="og:url" content="https://castnwatch.github.io/privacy.html">
+<meta property="og:image" content="https://castnwatch.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cast'n Watch&nbsp;: vos vidéos du web sur la TV">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B1220" media="(prefers-color-scheme: dark)">
+<!-- The title's font, asked for at once: without this the title is drawn in the system font first, then redrawn. -->
+<link rel="preload" href="fonts/poppins_semibold.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  @font-face { font-family: Poppins; font-weight: 600; font-style: normal; src: url(fonts/poppins_semibold.ttf) format("truetype"); font-display: swap; }
+  /* Latin letters only, as WOFF2 (17 KB); the full TTF stays as the fallback (the TV's receiver page uses it too). */
+  @font-face { font-family: Poppins; font-weight: 600; font-style: normal; src: url(fonts/poppins_semibold.woff2) format("woff2"), url(fonts/poppins_semibold.ttf) format("truetype"); font-display: swap; }
   :root { --bg: #f8fafc; --fg: #0f172a; --muted: #475569; --accent: #2563eb; --card: #ffffff; --line: #e2e8f0; }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #0b1220; --fg: #e2e8f0; --muted: #94a3b8; --accent: #93c5fd; --card: #0f172a; --line: #1e293b; }
   }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  /* 1rem, not 16px: the text follows the font size chosen in the browser, like the headings. */
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 1rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  /* The same header on every page: the icon and the name lead home, then the two pages people look for.
+     Every link is at least 44 px high, for a finger. */
+  .site-header { max-width: 760px; margin: 0 auto; padding: 8px 16px 0; font-size: 0.9375rem; }
+  /* One line down to a 360 px wide phone; on a narrower one the two pages go under the name, together. */
+  .site-header nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 8px; margin-right: -5px; }
+  .site-header a { display: inline-block; padding: 11px 5px; text-decoration: none; }
+  .site-header .home { display: inline-flex; align-items: center; gap: 6px; padding-left: 0; padding-right: 0; color: var(--fg); font-weight: 600; }
+  .site-header .home img { display: block; flex: none; }
+  .site-header .pages { display: flex; margin-left: -5px; }
+  .site-header a[aria-current="page"]:not(.home) { color: var(--fg); box-shadow: inset 0 -2px 0 var(--accent); }
+  main { max-width: 760px; margin: 0 auto; padding: 16px 16px 40px; }
   h1 { font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-weight: 600; font-size: 1.8rem; line-height: 1.3; margin: 0 0 4px; }
   h2 { font-size: 1.15rem; margin: 32px 0 8px; color: var(--accent); }
+  /* A section reached from the summary does not stick to the top edge. */
+  h2 { scroll-margin-top: 12px; }
   p, li { color: var(--fg); }
   .muted { color: var(--muted); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; margin-top: 20px; }
   a { color: var(--accent); }
   ul { padding-left: 20px; }
-  nav { margin-bottom: 24px; }
+  /* The summary: one link per section, each a full finger high; two columns where there is room. */
+  .toc h2 { margin: 0 0 4px; }
+  .toc ul { list-style: none; margin: 0; padding: 0; }
+  .toc li { break-inside: avoid; }
+  .toc a { display: block; padding: 10px 0; }
+  @media (min-width: 640px) { .toc ul { columns: 2; column-gap: 32px; } }
+  .site-footer { max-width: 760px; margin: 0 auto; padding: 0 16px 48px; }
+  .site-footer p { margin: 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
 </style>
 </head>
 <body>
+<header class="site-header">
+  <nav aria-label="Menu">
+    <a class="home" href="index.html"><img src="favicon.svg" width="24" height="24" alt="">Cast'n Watch</a>
+    <span class="pages">
+      <a href="support.html">Assistance</a>
+      <a href="privacy.html" aria-current="page">Confidentialité</a>
+    </span>
+  </nav>
+</header>
 <main>
-  <nav><a href="index.html">Cast'n Watch</a> · <a href="support.html">Assistance</a></nav>
   <h1>Politique de confidentialité</h1>
-  <p class="muted">Cast'n Watch pour Android et iPhone — dernière mise à jour : 12 décembre 2026</p>
+  <p class="muted">Cast'n Watch pour Android et iPhone — dernière mise à jour&nbsp;: 13 décembre 2026</p>
 
   <div class="card">
-    <strong>En bref :</strong> Cast'n Watch n'a ni compte, ni serveur, ni publicité, ni pisteur. Ce que
+    <strong>En bref&nbsp;:</strong> Cast'n Watch n'a ni compte, ni serveur, ni publicité, ni pisteur. Ce que
     l'application enregistre (historique, favoris, onglets, réglages) reste sur votre téléphone.
     Le développeur ne reçoit rien, sauf le rapport technique que vous choisissez de lui envoyer par e-mail
-    pour signaler un problème (section 5). Le seul composant tiers intégré est le SDK Google Cast, qui sert à
-    diffuser vers un Chromecast (section 4).
+    pour signaler un problème (<a href="#signalement">section&nbsp;5</a>). Le seul composant tiers intégré est le
+    SDK Google Cast, qui sert à diffuser vers un Chromecast (<a href="#google-cast">section&nbsp;4</a>).
   </div>
 
-  <h2>1. Données enregistrées sur votre téléphone</h2>
-  <p>Pour fonctionner, l'application conserve localement, uniquement sur votre appareil :</p>
+  <nav class="card toc" aria-labelledby="sommaire">
+    <h2 id="sommaire">Sommaire</h2>
+    <ul>
+      <li><a href="#donnees-locales">1. Données enregistrées sur votre téléphone</a></li>
+      <li><a href="#videos-telephone">2. Vidéos de votre téléphone</a></li>
+      <li><a href="#reseau">3. Connexions réseau</a></li>
+      <li><a href="#google-cast">4. SDK Google Cast</a></li>
+      <li><a href="#signalement">5. Signalement d'un problème</a></li>
+      <li><a href="#partage">6. Partage et vente de données</a></li>
+      <li><a href="#autorisations">7. Autorisations demandées</a></li>
+      <li><a href="#droits">8. Vos droits</a></li>
+      <li><a href="#public">9. Public</a></li>
+      <li><a href="#test-ferme">10. Test fermé sur Android</a></li>
+      <li><a href="#modifications">11. Modifications</a></li>
+      <li><a href="#contact">12. Contact</a></li>
+    </ul>
+  </nav>
+
+  <h2 id="donnees-locales">1. Données enregistrées sur votre téléphone</h2>
+  <p>Pour fonctionner, l'application conserve localement, uniquement sur votre appareil&nbsp;:</p>
   <ul>
-    <li>l'historique de navigation et les favoris ;</li>
-    <li>les onglets ouverts, pour les retrouver au prochain lancement (pas les onglets de navigation privée) ;</li>
-    <li>les cookies et données des sites que vous visitez, comme dans tout navigateur ;</li>
-    <li>la liste des vidéos du téléphone que vous avez choisies pour les lire ou les diffuser ;</li>
-    <li>sur Android, les clés d'appairage AirPlay des Apple TV que vous avez associées ;</li>
+    <li>l'historique de navigation et les favoris&#8239;;</li>
+    <li>les onglets ouverts, pour les retrouver au prochain lancement (pas les onglets de navigation privée)&#8239;;</li>
+    <li>les cookies et données des sites que vous visitez, comme dans tout navigateur&#8239;;</li>
+    <li>la liste des vidéos du téléphone que vous avez choisies pour les lire ou les diffuser&#8239;;</li>
+    <li>sur Android, les clés d'association AirPlay des Apple TV que vous avez associées&#8239;;</li>
     <li>quelques dates et compteurs (premier lancement, nombre de vidéos regardées, demandes de note), qui servent
-      seulement à ne vous proposer de noter l'application qu'au bon moment ; ils sont effacés avec le reste ;</li>
+      seulement à ne vous proposer de noter l'application qu'au bon moment&#8239;; ils sont effacés avec le reste&#8239;;</li>
     <li>vos réglages (bloqueur de publicités, page d'accueil, mémoire tampon, etc.) et un journal technique récent.</li>
   </ul>
   <p>La <strong>navigation privée</strong> utilise un espace séparé (cookies, stockage, cache), effacé à la
     fermeture du dernier onglet privé, et rien n'est ajouté à l'historique.</p>
-  <p>Vous pouvez tout effacer à tout moment : Réglages → <em>Effacer toutes mes données locales</em>, ou en
+  <p>Vous pouvez tout effacer à tout moment&nbsp;: Réglages → <em>Effacer toutes mes données locales</em>, ou en
     désinstallant l'application.</p>
 
-  <h2>2. Vidéos de votre téléphone</h2>
+  <h2 id="videos-telephone">2. Vidéos de votre téléphone</h2>
   <p>Cast'n Watch n'a <strong>aucun accès global</strong> à vos photos et vidéos et ne demande aucune
-    autorisation pour cela : vous choisissez vous-même, dans le sélecteur du système (Android ou iOS), chaque
-    vidéo à lire ou à diffuser. Les vidéos ne sont jamais envoyées sur internet : quand vous en diffusez une,
+    autorisation pour cela&nbsp;: vous choisissez vous-même, dans le sélecteur du système (Android ou iOS), chaque
+    vidéo à lire ou à diffuser. Les vidéos ne sont jamais envoyées sur internet&nbsp;: quand vous en diffusez une,
     elle est transmise directement du téléphone au téléviseur, sur votre réseau local, via une adresse aléatoire
     valable pour cette diffusion.</p>
 
-  <h2>3. Connexions réseau</h2>
+  <h2 id="reseau">3. Connexions réseau</h2>
   <ul>
-    <li><strong>Sites que vous visitez :</strong> comme tout navigateur, l'application se connecte aux sites que
+    <li><strong>Sites que vous visitez&nbsp;:</strong> comme tout navigateur, l'application se connecte aux sites que
       vous ouvrez, qui appliquent leur propre politique de confidentialité. Ce que vous tapez dans la barre
       d'adresse sans être une adresse web est envoyé au moteur de recherche Google.</li>
-    <li><strong>Listes de blocage des publicités :</strong> environ une fois par semaine, l'application télécharge
+    <li><strong>Vérification des vidéos&nbsp;:</strong> pour ne vous proposer que les vidéos dont le lien répond,
+      l'application interroge elle-même les adresses de vidéos qu'une page charge ou cite, y compris sur d'autres
+      sites que celui de la page et en navigation privée. Ces sites voient, comme pour toute connexion, l'adresse
+      IP de la requête, ainsi que l'adresse de la page ou de son site&#8239;; les cookies ne sont envoyés qu'au site
+      de la page. Rien n'en est enregistré.</li>
+    <li><strong>Listes de blocage des publicités&nbsp;:</strong> environ une fois par semaine, l'application télécharge
       des listes publiques de domaines publicitaires depuis GitHub (raw.githubusercontent.com). Aucune donnée vous
-      concernant n'est envoyée ; GitHub voit seulement, comme pour toute connexion, l'adresse IP de la requête.</li>
-    <li><strong>Recherche des téléviseurs :</strong> la recherche des Chromecast, téléviseurs DLNA et récepteurs
+      concernant n'est envoyée&#8239;; GitHub voit seulement, comme pour toute connexion, l'adresse IP de la requête.</li>
+    <li><strong>Recherche des téléviseurs&nbsp;:</strong> la recherche des Chromecast, téléviseurs DLNA et récepteurs
       AirPlay se fait uniquement sur votre réseau Wi‑Fi local. Sur iPhone, iOS vous demande d'autoriser l'accès
       au réseau local pour cela.</li>
-    <li><strong>Relais par le téléphone :</strong> pour les vidéos qu'un téléviseur ne peut pas lire seul,
+    <li><strong>Relais par le téléphone&nbsp;:</strong> pour les vidéos qu'un téléviseur ne peut pas lire seul,
       le téléphone récupère la vidéo auprès du site, comme le navigateur, et la transmet au téléviseur sur le
       réseau local. Rien ne passe par un serveur du développeur.</li>
-    <li><strong>Écran de diffusion sur Chromecast :</strong> quand vous diffusez vers un Chromecast, le téléviseur
+    <li><strong>Écran de diffusion sur Chromecast&nbsp;:</strong> quand vous diffusez vers un Chromecast, le téléviseur
       charge la page du récepteur de Cast'n Watch depuis GitHub Pages (castnwatch.github.io) et le lecteur Google
       Cast depuis Google (www.gstatic.com). GitHub et Google voient, comme pour toute connexion, l'adresse IP de la
-      requête ; la page de Cast'n Watch n'envoie aucune donnée vous concernant.</li>
+      requête&#8239;; la page de Cast'n Watch n'envoie aucune donnée vous concernant.</li>
   </ul>
 
-  <h2>4. SDK Google Cast (diffusion vers un Chromecast)</h2>
-  <p>La diffusion vers un Chromecast ou une Google TV utilise le SDK Google Cast, fourni par Google : sur Android
-    il fait partie des services Google Play, sur iPhone il est intégré à l'application. Selon les déclarations de
-    Google, ce SDK peut collecter des identifiants d'appareil, des données d'interaction, des données de
-    diagnostic et de performance et, sur iPhone, une localisation approximative, non associés à votre identité,
-    pour faire fonctionner la diffusion et à des fins d'analyse par Google. Ces données sont traitées par Google selon sa
-    <a href="https://policies.google.com/privacy">politique de confidentialité</a> ; le développeur n'y a pas accès.
+  <h2 id="google-cast">4. SDK Google Cast (diffusion vers un Chromecast)</h2>
+  <p>La diffusion vers un Chromecast ou une Google TV utilise le SDK Google Cast, fourni par Google&nbsp;: sur Android
+    il fait partie des services Google Play, sur iPhone il est intégré à l'application.</p>
+  <p><strong>Ce que Google peut collecter.</strong> Selon les déclarations de Google, ce SDK peut collecter les
+    données suivantes, non associées à votre identité&nbsp;:</p>
+  <ul>
+    <li>des identifiants d'appareil&#8239;;</li>
+    <li>des données d'interaction&#8239;;</li>
+    <li>des données de diagnostic et de performance&#8239;;</li>
+    <li>sur iPhone, une localisation approximative.</li>
+  </ul>
+  <p><strong>Pourquoi.</strong> Pour faire fonctionner la diffusion et à des fins d'analyse par Google.</p>
+  <p><strong>Qui y a accès.</strong> Ces données sont traitées par Google selon sa
+    <a href="https://policies.google.com/privacy">politique de confidentialité</a>&#8239;; le développeur n'y a pas accès.
     Google, fournisseur du SDK Google Cast, traite ces données conformément au RGPD et leur assure une protection
     au moins équivalente à celle décrite dans la présente politique.</p>
 
-  <h2>5. Signalement d'un problème (facultatif)</h2>
+  <h2 id="signalement">5. Signalement d'un problème (facultatif)</h2>
   <p>Dans les réglages, «&nbsp;Signaler un problème&nbsp;» (que l'application propose aussi sur Android après une
     fermeture inattendue) prépare un rapport technique joint à un e-mail,
     dans votre propre application de messagerie. Rien n'est envoyé sans que vous validiez l'envoi, et vous pouvez
-    lire le rapport avant. Il contient : la version de l'application, le modèle du téléphone et la version du
-    système, la version des composants utilisés (WebView et services Google Play sur Android), le type de réseau,
-    la mémoire et le stockage disponibles, les réglages de l'application, l'état de la diffusion, les plantages
-    enregistrés (sur iPhone, ceux qu'iOS transmet à l'application) et le journal technique récent de
-    l'application.</p>
-  <p>Il ne contient ni votre historique, ni le nom des sites que vous visitez, ni vos favoris, ni vos fichiers,
-    ni identifiant de l'appareil ou de compte : les adresses web y sont masquées, comme les adresses e-mail et les
-    adresses réseau (IP, MAC). Comme pour tout e-mail, votre adresse d'expéditeur est visible par le destinataire,
-    ainsi que ce que vous écrivez dans le message (le site concerné, si vous choisissez de l'indiquer).</p>
-  <p>Le rapport sert uniquement à corriger les problèmes et à vous répondre ; il n'est jamais partagé et il est
-    supprimé une fois le problème traité, au plus tard 12 mois après sa réception. Base légale : votre
+    lire le rapport avant.</p>
+  <p><strong>Le rapport contient&nbsp;:</strong></p>
+  <ul>
+    <li>la version de l'application, le modèle du téléphone et la version du système&#8239;;</li>
+    <li>la version des composants utilisés (WebView et services Google Play sur Android)&#8239;;</li>
+    <li>le type de réseau, la mémoire et le stockage disponibles&#8239;;</li>
+    <li>les réglages de l'application et l'état de la diffusion&#8239;;</li>
+    <li>les plantages enregistrés (sur iPhone, ceux qu'iOS transmet à l'application)&#8239;;</li>
+    <li>le journal technique récent de l'application.</li>
+  </ul>
+  <p><strong>Il ne contient pas&nbsp;:</strong></p>
+  <ul>
+    <li>votre historique, ni le nom des sites que vous visitez&#8239;;</li>
+    <li>vos favoris, ni vos fichiers&#8239;;</li>
+    <li>d'identifiant de l'appareil ou de compte.</li>
+  </ul>
+  <p>Les adresses web y sont masquées, comme les adresses e-mail et les adresses réseau (IP, MAC). Comme pour
+    tout e-mail, votre adresse d'expéditeur est visible par le destinataire, ainsi que ce que vous écrivez dans
+    le message (le site concerné, si vous choisissez de l'indiquer).</p>
+  <p>Le rapport sert uniquement à corriger les problèmes et à vous répondre&#8239;; il n'est jamais partagé et il est
+    supprimé une fois le problème traité, au plus tard 12 mois après sa réception. Base légale&nbsp;: votre
     consentement, exprimé en envoyant l'e-mail.</p>
 
-  <h2>6. Partage et vente de données</h2>
+  <h2 id="partage">6. Partage et vente de données</h2>
   <p>Cast'n Watch ne vend, ne loue et ne partage aucune donnée, n'affiche aucune publicité et n'intègre aucun
-    outil de statistiques ou de suivi publicitaire qui lui soit propre ; seul le SDK Google Cast (section 4)
-    envoie à Google ses propres données d'usage. Le développeur n'a accès qu'aux rapports que vous choisissez
-    d'envoyer.</p>
+    outil de statistiques ou de suivi publicitaire qui lui soit propre&#8239;; seul le SDK Google Cast
+    (<a href="#google-cast">section&nbsp;4</a>) envoie à Google ses propres données d'usage. Le développeur n'a
+    accès qu'aux rapports que vous choisissez d'envoyer.</p>
 
-  <h2>7. Autorisations demandées</h2>
+  <h2 id="autorisations">7. Autorisations demandées</h2>
   <ul>
-    <li><strong>Internet, état du réseau et du Wi‑Fi, multidiffusion Wi‑Fi</strong> (Android) : naviguer,
+    <li><strong>Internet, état du réseau et du Wi‑Fi, multidiffusion Wi‑Fi</strong> (Android)&nbsp;: naviguer,
       trouver les téléviseurs de votre réseau et leur transmettre la vidéo.</li>
-    <li><strong>Réseau local</strong> (iPhone) : trouver les téléviseurs de votre réseau et leur transmettre la
+    <li><strong>Réseau local</strong> (iPhone)&nbsp;: trouver les téléviseurs de votre réseau et leur transmettre la
       vidéo.</li>
-    <li><strong>Appareil photo, micro et ajout à Photos</strong> (iPhone) : seulement à votre demande, quand une
+    <li><strong>Appareil photo, micro et ajout à Photos</strong> (iPhone)&nbsp;: seulement à votre demande, quand une
       page vous propose d'envoyer une photo ou une vidéo que vous prenez sur le moment, ou quand vous enregistrez
       dans Photos une image d'une page. iOS vous demande d'abord votre accord. Les pages ne peuvent pas utiliser
       la caméra ni le micro en direct.</li>
-    <li><strong>Notifications</strong> (Android) : afficher la diffusion en cours, avec le bouton Arrêter.</li>
-    <li><strong>Service au premier plan</strong> (Android) : continuer la diffusion vers la TV quand l'écran est
+    <li><strong>Notifications</strong> (Android)&nbsp;: afficher la diffusion en cours, avec le bouton Arrêter.</li>
+    <li><strong>Service au premier plan</strong> (Android)&nbsp;: continuer la diffusion vers la TV quand l'écran est
       éteint ou l'application quittée.</li>
   </ul>
 
-  <h2>8. Vos droits</h2>
+  <h2 id="droits">8. Vos droits</h2>
   <p>Conformément au RGPD, vous pouvez demander l'accès à un rapport que vous avez envoyé, sa rectification ou sa
-    suppression, en écrivant à l'adresse ci-dessous (ou depuis l'application : Réglages → <em>Demander
+    suppression, en écrivant à l'adresse ci-dessous (ou depuis l'application&nbsp;: Réglages → <em>Demander
     l'effacement de mes données envoyées</em>). Vous pouvez aussi adresser une réclamation à la
     <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
 
-  <h2>9. Public</h2>
-  <p>L'application donne un accès libre au web : elle s'adresse aux adultes et n'est pas destinée aux enfants.
+  <h2 id="public">9. Public</h2>
+  <p>L'application donne un accès libre au web&nbsp;: elle s'adresse aux adultes et n'est pas destinée aux enfants.
     Elle ne collecte sciemment aucune donnée concernant des enfants.</p>
 
-  <h2>10. Modifications</h2>
+  <h2 id="test-ferme">10. Test fermé sur Android (facultatif)</h2>
+  <p>Avant la sortie de l'application sur Google Play, vous pouvez la tester en rejoignant le groupe Google des
+    testeurs, depuis la page <a href="testeurs.html">Devenir testeur</a>. Cette inscription ne passe pas par
+    l'application&nbsp;: elle se fait sur Google Groupes et Google Play, avec votre compte Google.</p>
+  <ul>
+    <li><strong>Qui voit votre adresse e-mail&nbsp;:</strong> le développeur, qui gère le groupe, voit la liste de
+      ses membres. Les autres testeurs ne la voient pas.</li>
+    <li><strong>À quoi elle sert&nbsp;:</strong> à vous donner accès au test sur Google Play et à vous envoyer, au
+      plus, quelques e-mails sur le test. Rien d'autre.</li>
+    <li><strong>Pour vous retirer&nbsp;:</strong> quittez le programme de test sur Google Play, puis quittez le
+      groupe&nbsp;: votre adresse n'est alors plus dans la liste. Vous pouvez aussi le demander à l'adresse
+      ci-dessous.</li>
+  </ul>
+  <p>Google Groupes et Google Play sont des services de Google, qui traite ces données selon sa
+    <a href="https://policies.google.com/privacy">politique de confidentialité</a>.</p>
+
+  <h2 id="modifications">11. Modifications</h2>
   <p>Toute modification de cette politique est publiée sur cette page, avec sa date de mise à jour.</p>
 
-  <h2>11. Contact</h2>
-  <p>Responsable du traitement : Thibault Jahjah-Oueis, développeur de Cast'n Watch, joignable à
+  <h2 id="contact">12. Contact</h2>
+  <p>Responsable du traitement&nbsp;: Thibault Jahjah-Oueis, développeur de Cast'n Watch, joignable à
     <a href="mailto:castnwatch.support@gmail.com">castnwatch.support@gmail.com</a>.</p>
 </main>
+<footer class="site-footer">
+  <p>Chromecast, Google TV et Google Play sont des marques de Google LLC&#8239;; AirPlay, Apple TV et
+    App Store sont des marques d'Apple Inc. Cast'n Watch n'est affilié ni à Google ni à Apple.</p>
+</footer>
 </body>
 </html>

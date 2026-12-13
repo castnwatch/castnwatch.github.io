@@ -35,9 +35,12 @@ video::cue { font-size: var(--cue-size); line-height: 1.3; color: #fff; backgrou
 
 #cnw-ui { position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; }
 
-/* ---------- the video's picture behind loading and messages ---------- */
+/* ---------- navy, the video's picture if it has one, and a dark veil: behind loading and messages ---------- */
 #backdrop { position: absolute; top: 0; right: 0; bottom: 0; left: 0; background: var(--navy); }
-#poster { position: absolute; top: -2%; right: -2%; bottom: -2%; left: -2%; background: center / cover no-repeat; opacity: 0.5; transform: scale(1.04); }
+/* The picture is an <img> shown only once it has loaded (ui.js), in a fade: a site may refuse it to the TV. */
+#poster { position: absolute; top: -2%; right: -2%; bottom: -2%; left: -2%; opacity: 0; transform: scale(1.04); transition: opacity 0.6s; }
+#poster.loaded { opacity: 0.5; }
+#poster img, .thumb img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
 .scrim { position: absolute; top: 0; right: 0; bottom: 0; left: 0;
   background: linear-gradient(90deg, rgba(7, 13, 26, 0.96) 0%, rgba(7, 13, 26, 0.82) 45%, rgba(7, 13, 26, 0.55) 100%),
               linear-gradient(0deg, rgba(7, 13, 26, 0.9) 0%, rgba(7, 13, 26, 0) 50%); }
@@ -45,8 +48,10 @@ video::cue { font-size: var(--cue-size); line-height: 1.3; color: #fff; backgrou
 .screen { position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
 
 /* ---------- brand and clock ---------- */
-.brand { display: flex; align-items: center; gap: 1.4vh; font-size: 2.8vh; letter-spacing: 0.01em; color: var(--soft); }
-.brand img { width: 4.6vh; height: 4.6vh; border-radius: 24%; }
+/* Spaces between the parts of a row or a column are margins, never `gap`: on a flex box it
+   needs Chrome 84, and the first Chromecast stopped at Chrome 70, where everything would touch. */
+.brand { display: flex; align-items: center; font-size: 2.8vh; letter-spacing: 0.01em; color: var(--soft); }
+.brand img { flex: none; width: 4.6vh; height: 4.6vh; margin-right: 1.4vh; border-radius: 24%; }
 .clock { font-family: Poppins, sans-serif; font-weight: 600; font-size: 3.4vh; color: var(--soft); font-variant-numeric: tabular-nums; }
 .topbar, .osd-top { position: absolute; left: var(--safe-x); right: var(--safe-x); top: var(--safe-y);
   display: flex; align-items: center; justify-content: space-between; }
@@ -64,61 +69,93 @@ video::cue { font-size: var(--cue-size); line-height: 1.3; color: #fff; backgrou
 @keyframes drift2 { to { transform: translate(-12vw, -14vh) scale(1.15); } }
 @keyframes drift3 { to { transform: translate(-10vw, 8vh) scale(0.9); } }
 
+/* Every 45 seconds the block fades out and comes back a little to the left, to the right, at the centre
+   (ui.js moves it while it is out): nothing bright stays at the same place on a screen that may last. */
 .idle-center { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  text-align: center; gap: 3vh; }
+  text-align: center; transition: opacity 0.8s; }
+.idle-center.out { opacity: 0; }
 .logo-xl { width: 17vh; height: 17vh; border-radius: 24%; box-shadow: 0 3vh 8vh rgba(0, 0, 0, 0.5), 0 0 0 0.25vh rgba(255, 255, 255, 0.1);
   animation: breathe 6s ease-in-out infinite; }
 @keyframes breathe { 50% { transform: translateY(-0.8vh) scale(1.02); } }
-#idle h1 { margin: 1vh 0 0; font-size: 7.4vh; letter-spacing: -0.01em; }
-.hint { display: flex; align-items: center; gap: 1.6vh; margin: 0; padding: 1.6vh 3vh; border-radius: 99px;
+#idle h1 { margin: 4vh 0 0; font-size: 7.4vh; letter-spacing: -0.01em; transition: opacity 2s; }
+/* Idle for a few minutes: the big white title goes softer. */
+#idle.rest h1 { opacity: 0.55; }
+.hint { display: flex; align-items: center; margin: 3vh 0 0; padding: 1.6vh 3vh; border-radius: 99px;
   background: rgba(255, 255, 255, 0.07); border: 0.15vh solid var(--line); font-size: 2.8vh; color: var(--soft); }
-.hint svg { width: 3.4vh; height: 3.4vh; flex: none; color: var(--cyan); }
+.hint svg { width: 3.4vh; height: 3.4vh; flex: none; margin-right: 1.6vh; color: var(--cyan); }
 
 /* ---------- loading ---------- */
 #loading { display: flex; align-items: center; padding: 0 var(--safe-x); }
-.load-card { display: flex; align-items: center; gap: 5vh; max-width: 80vw; animation: rise 0.5s var(--ease) both; }
-.thumb { flex: none; width: 46vh; height: 25.875vh; border-radius: 2vh; background: #111827 center / cover no-repeat;
+.load-card { display: flex; align-items: center; max-width: 80vw; animation: rise 0.5s var(--ease) both; }
+.thumb { position: relative; flex: none; width: 46vh; height: 25.875vh; border-radius: 2vh; background: #111827;
   box-shadow: 0 2.5vh 7vh rgba(0, 0, 0, 0.55), 0 0 0 0.15vh var(--line); }
-.thumb.empty { background-image: url(../favicon.svg); background-size: 30%; background-color: #0f1b3a; }
+/* The frame is plain while its picture loads. The picture fades in over it; without one (the video
+   has none, the site refused it, it is too slow) the logo does, so the frame never stays empty.
+   Both layers take the frame's round corners themselves: clipping them (overflow) while they
+   fade is heavy for an old Chromecast. */
+.thumb::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; border-radius: inherit;
+  background: #0f1b3a url(../favicon.svg) center / 30% no-repeat; opacity: 0; transition: opacity 0.5s; }
+.thumb.empty::before { opacity: 1; }
+.thumb img { border-radius: inherit; opacity: 0; transition: opacity 0.5s; }
+.thumb.loaded img { opacity: 1; }
 .thumb.small { width: 19vh; height: 10.6875vh; border-radius: 1.2vh; }
-.load-text { display: flex; flex-direction: column; gap: 2vh; min-width: 0; }
+#loading-thumb { margin-right: 5vh; }
+.load-text { position: relative; display: flex; flex-direction: column; min-width: 0; }
 .eyebrow { font-size: 2.2vh; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); }
-#loading h2 { margin: 0; font-size: 5.6vh; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.indeterminate { position: relative; width: 36vh; height: 0.7vh; border-radius: 99px; background: rgba(255, 255, 255, 0.15); overflow: hidden; margin-top: 1vh; }
+#loading h2 { margin: 2vh 0 0; font-size: 5.6vh; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.indeterminate { position: relative; width: 36vh; height: 1vh; border-radius: 99px; background: rgba(255, 255, 255, 0.15); overflow: hidden; margin-top: 3vh; }
+/* Back and forth, never out of the track: seen from the sofa, something always moves. */
 .indeterminate i { position: absolute; top: 0; bottom: 0; width: 40%; border-radius: 99px;
-  background: linear-gradient(90deg, var(--blue), var(--cyan)); animation: slide 1.3s var(--ease) infinite; }
-@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+  background: linear-gradient(90deg, var(--blue), var(--cyan)); animation: slide 1.1s ease-in-out infinite alternate; }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(150%); } }
+/* Under the bar and out of the flow: it comes after ten seconds without moving the title. */
+#loading-slow { position: absolute; left: 0; top: 100%; margin: 2.6vh 0 0; white-space: nowrap; font-size: 2.8vh; color: var(--soft);
+  opacity: 0; transition: opacity 0.6s; }
+#loading-slow.on { opacity: 1; }
 @keyframes rise { from { opacity: 0; transform: translateY(2vh); } }
 
 /* ---------- message (error, sleep) ---------- */
-#message { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 2.4vh; padding: 0 15vw;
+#message { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 15vw;
   animation: rise 0.45s var(--ease) both; }
 .message-icon { width: 13vh; height: 13vh; padding: 3vh; border-radius: 50%; background: rgba(255, 255, 255, 0.08); border: 0.15vh solid var(--line); }
 .message-icon.warning { color: #fbbf24; }
+/* The « ! » of the warning triangle, in the colour of what is behind the triangle. */
+.bang { color: #0b1220; }
 .message-icon.moon { color: #a5b4fc; }
-#message h2 { margin: 1vh 0 0; font-size: 5vh; line-height: 1.2; }
-#message p { margin: 0; font-size: 3vh; color: var(--soft); max-width: 60vw; line-height: 1.4; }
+#message h2 { margin: 3.4vh 0 0; font-size: 5vh; line-height: 1.2; }
+#message p { margin: 2.4vh 0 0; font-size: 3vh; color: var(--soft); max-width: 60vw; line-height: 1.4; }
 
 /* ---------- over the video ---------- */
 #osd { position: absolute; top: 0; right: 0; bottom: 0; left: 0; opacity: 0; transition: opacity 0.4s var(--ease); }
 #osd.on { opacity: 1; }
 #osd::before, #osd::after { content: ""; position: absolute; left: 0; right: 0; }
-#osd::before { top: 0; height: 26vh; background: linear-gradient(180deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0)); }
+/* At least 0.7 of black behind the name and the clock (they end 10vh down): on snow or a cartoon they were lost. */
+#osd::before { top: 0; height: 28vh; background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0, rgba(0, 0, 0, 0.72) 11vh, rgba(0, 0, 0, 0) 100%); }
 #osd::after { bottom: 0; height: 55vh; background: linear-gradient(0deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.55) 45%, rgba(0, 0, 0, 0)); }
 .osd-top { z-index: 1; }
 .osd-bottom { position: absolute; z-index: 1; left: var(--safe-x); right: var(--safe-x); bottom: var(--safe-y);
   transform: translateY(2vh); transition: transform 0.45s var(--ease); }
 #osd.on .osd-bottom { transform: none; }
-.osd-head { display: flex; align-items: flex-end; gap: 3vh; margin-bottom: 2.6vh; }
-.osd-titles { min-width: 0; display: flex; flex-direction: column; gap: 0.8vh; }
-#osd-title { margin: 0; font-size: 4.8vh; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70vw; }
-#osd-thumb.empty { display: none; }
+.osd-head { display: flex; align-items: flex-end; margin-bottom: 2.6vh; }
+.osd-titles { min-width: 0; display: flex; flex-direction: column; }
+#osd-title { margin: 0.8vh 0 0; font-size: 4.8vh; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 70vw; }
+#osd-thumb { margin-right: 3vh; }
+/* In the bar, a picture or nothing: no frame while it loads, none if it never comes. */
+#osd-thumb:not(.loaded) { display: none; }
+/* The bar's smallest texts, on any picture: a sharp dark shadow and a soft one around it
+   (still text, drawn once: cheap), and the state in white with only its dot in cyan. */
+#osd .brand, #osd .clock, #osd-state { text-shadow: 0 0.15vh 0.3vh rgba(0, 0, 0, 0.9), 0 0 1vh rgba(0, 0, 0, 0.6); }
+#osd-state { font-size: 2.6vh; color: var(--fg); }
+#osd-state::before { content: ""; display: inline-block; width: 1.2vh; height: 1.2vh; margin-right: 1.2vh; border-radius: 50%;
+  background: var(--cyan); box-shadow: 0 0.15vh 0.3vh rgba(0, 0, 0, 0.9); vertical-align: 0.25vh; }
+#osd-state:empty::before { display: none; }
 
-#badges { display: flex; flex-wrap: wrap; gap: 1.2vh; margin-bottom: 2.6vh; }
+/* Each badge carries the space to its right and under it (a second row); the box takes them back at its edges. */
+#badges { display: flex; flex-wrap: wrap; margin: 0 -1.2vh 1.4vh 0; }
 #badges:empty { display: none; }
-.badge { display: inline-flex; align-items: center; gap: 1vh; height: 4.6vh; padding: 0 1.8vh 0 1.4vh; border-radius: 99px;
+.badge { display: inline-flex; align-items: center; height: 4.6vh; margin: 0 1.2vh 1.2vh 0; padding: 0 1.8vh 0 1.4vh; border-radius: 99px;
   background: rgba(34, 211, 238, 0.14); border: 0.15vh solid rgba(34, 211, 238, 0.45); font-size: 2.3vh; color: #e0faff; }
-.badge svg { width: 2.6vh; height: 2.6vh; color: var(--cyan); }
+.badge svg { flex: none; width: 2.6vh; height: 2.6vh; margin-right: 1vh; color: var(--cyan); }
 .badge b { font-weight: 600; }
 
 .track { position: relative; height: 0.9vh; border-radius: 99px; background: rgba(255, 255, 255, 0.2); }
@@ -129,39 +166,65 @@ video::cue { font-size: var(--cue-size); line-height: 1.3; color: #fff; backgrou
   box-shadow: 0 0 0 0.6vh rgba(34, 211, 238, 0.35), 0 0.4vh 1.2vh rgba(0, 0, 0, 0.5); }
 .times { display: flex; justify-content: space-between; margin-top: 1.8vh; font-size: 2.8vh; font-variant-numeric: tabular-nums; color: var(--soft); }
 #ends { color: var(--muted); }
-#live { display: inline-flex; align-items: center; gap: 1.2vh; font-family: Poppins, sans-serif; font-weight: 600; font-size: 2.6vh;
+#live { display: inline-flex; align-items: center; font-family: Poppins, sans-serif; font-weight: 600; font-size: 2.6vh;
   letter-spacing: 0.14em; text-transform: uppercase; }
-#live .dot { width: 1.4vh; height: 1.4vh; border-radius: 50%; background: #ef4444; box-shadow: 0 0 0 0.5vh rgba(239, 68, 68, 0.3); }
+#live .dot { flex: none; width: 1.4vh; height: 1.4vh; margin-right: 1.2vh; border-radius: 50%; background: #ef4444; box-shadow: 0 0 0 0.5vh rgba(239, 68, 68, 0.3); }
 
 /* Play / pause in the middle. */
 .center-sign { position: absolute; left: 50%; top: 50%; width: 15vh; height: 15vh; margin: -7.5vh 0 0 -7.5vh; padding: 4vh;
   border-radius: 50%; background: var(--glass); border: 0.15vh solid var(--line); opacity: 0; transform: scale(0.8); }
-.center-sign.on.stay { opacity: 1; transform: none; transition: opacity 0.3s, transform 0.3s var(--ease); }
+/* The pause sign comes and, when the pause lasts, goes in a fade. */
+.center-sign.stay { transition: opacity 0.3s, transform 0.3s var(--ease); }
+.center-sign.on.stay { opacity: 1; transform: none; }
 .center-sign.on.pulse { animation: pulse 0.7s var(--ease) both; }
 @keyframes pulse { 0% { opacity: 0; transform: scale(0.8); } 30% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.25); } }
 
 /* +10 s / −10 s, on the side of the jump. */
-.seek-sign { position: absolute; top: 50%; right: 16vw; display: flex; align-items: center; gap: 1.6vh; margin-top: -4.5vh; height: 9vh; padding: 0 3vh;
+.seek-sign { position: absolute; top: 50%; right: 16vw; display: flex; align-items: center; margin-top: -4.5vh; height: 9vh; padding: 0 3vh;
   border-radius: 99px; background: var(--glass); border: 0.15vh solid var(--line); font-size: 3.4vh; font-variant-numeric: tabular-nums;
   opacity: 0; transform: translateX(2vh); transition: opacity 0.25s, transform 0.35s var(--ease); }
 .seek-sign.left { right: auto; left: 16vw; flex-direction: row-reverse; transform: translateX(-2vh); }
 .seek-sign.on { opacity: 1; transform: none; }
-#seek-icon { width: 4vh; height: 4vh; color: var(--cyan); }
+/* Another screen comes (an error just after the jump): gone at once, no fade over its words. */
+.seek-sign.cut { transition: none; }
+#seek-icon { flex: none; width: 4vh; height: 4vh; color: var(--cyan); }
+#seek-text { margin-left: 1.6vh; }
+.seek-sign.left #seek-text { margin: 0 1.6vh 0 0; }
 
-#buffering { position: absolute; left: 50%; top: 50%; margin: -5vh 0 0 -5vh; opacity: 0; transition: opacity 0.3s; }
+/* Waiting for data: the ring on the play/pause sign's dark disc, or a bright picture hides it. */
+#buffering { position: absolute; left: 50%; top: 50%; width: 15vh; height: 15vh; margin: -7.5vh 0 0 -7.5vh; padding: 2.35vh;
+  border-radius: 50%; background: var(--glass); border: 0.15vh solid var(--line); opacity: 0; transition: opacity 0.3s; }
 #buffering.on { opacity: 1; }
-.ring { width: 10vh; height: 10vh; border-radius: 50%; border: 0.8vh solid rgba(255, 255, 255, 0.16); border-top-color: var(--cyan);
+.ring { width: 100%; height: 100%; border-radius: 50%; border: 0.8vh solid rgba(255, 255, 255, 0.16); border-top-color: var(--cyan);
   animation: spin 0.9s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
+/* ---------- a pause that lasts: the bar gone, this small mark stays ---------- */
+/* Bottom left, on its own dark pill and no veil over the picture; soft colours, nothing bright to mark an OLED. */
+#paused { position: absolute; left: var(--safe-x); bottom: var(--safe-y); display: flex; align-items: center; max-width: 36vw; height: 6.4vh;
+  padding: 0 2.6vh 0 2vh; border-radius: 99px; background: var(--glass); border: 0.15vh solid var(--line); font-size: 2.6vh; color: var(--soft);
+  opacity: 0; transition: opacity 0.15s; }
+/* It comes once the bar has faded (they share this corner), and leaves at once when the bar comes back. */
+#paused.on { opacity: 1; transition: opacity 0.4s var(--ease) 0.35s; }
+#paused svg { flex: none; width: 2.6vh; height: 2.6vh; margin-right: 1.2vh; }
+#paused b { flex: none; font-family: Poppins, "Google Sans", Roboto, sans-serif; font-weight: 600; }
+#paused-title { min-width: 0; margin-left: 1.8vh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#paused-title:empty { display: none; }
+/* A subtitle is on the picture (ui.js): top left, where the bar's name was, so the subtitle can be read whole. */
+#paused.top { top: var(--safe-y); bottom: auto; }
+
 /* ---------- toast ---------- */
-#toast { position: absolute; top: var(--safe-y); right: var(--safe-x); display: flex; align-items: center; gap: 1.6vh; max-width: 48vw;
+#toast { position: absolute; top: var(--safe-y); right: var(--safe-x); display: flex; align-items: center; max-width: 48vw;
   padding: 1.6vh 2.6vh 1.6vh 1.8vh; border-radius: 99px; background: var(--glass); border: 0.15vh solid var(--line);
   box-shadow: 0 2vh 5vh rgba(0, 0, 0, 0.45); font-size: 2.8vh; opacity: 0; transform: translateY(-2vh);
   transition: opacity 0.3s, transform 0.4s var(--ease); }
 #toast.on { opacity: 1; transform: none; }
-#toast-icon { flex: none; width: 5vh; height: 5vh; padding: 1.1vh; border-radius: 50%; color: #06202a;
+#toast-icon { flex: none; width: 5vh; height: 5vh; margin-right: 1.6vh; padding: 1.1vh; border-radius: 50%; color: #06202a;
   background: linear-gradient(135deg, var(--cyan), #67e8f9); }
+/* « It did not work » is not « done »: the error screen's amber instead of the confirmations' cyan,
+   a dark triangle and its « ! » in the disc's colour. */
+#toast-icon.warning { padding: 0.9vh; background: #fbbf24; }
+#toast-icon.warning .bang { color: #fbbf24; }
 /* Below the clock while the bar over the video is up. */
 #osd.on ~ #toast { top: calc(var(--safe-y) + 8vh); }
 
