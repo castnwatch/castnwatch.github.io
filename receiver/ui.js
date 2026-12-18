@@ -480,6 +480,14 @@
     /** The phone did something: during a pause, the whole bar comes back for its few seconds. */
     wake: function () { if (pauseUp) showPaused(); },
 
+    /** The remote's up or down, or the TV asking for the controls: the bar, as after a command. */
+    peek: function () {
+      if (!video || screenUp()) return;
+      if (pauseUp) { showPaused(); return; }
+      updateProgress();
+      showOsd(3500);
+    },
+
     setBadges: function (settings, sound, sleep) {
       rate = settings.rate;
       var box = $("badges");

@@ -378,6 +378,92 @@
   // start again. Should it never start, the dark comes back a minute later.
   if (E.REQUEST_PLAY) player.addEventListener(E.REQUEST_PLAY, function () { restCheck(true); });
 
+  /* ---------- the TV's remote (Google TV) ---------- */
+
+  // On a TV driven by a remote (Chromecast with Google TV, Google TV Streamer), the framework puts
+  // its own player over the page: a <touch-controls> element from its controls_dpad_tv module,
+  // which takes the focus and so every key of the remote. That player covered our bar, and its
+  // commands, injected as from a sender of its own, did not reach the video. The stylesheet hides
+  // it (receiver.css), and the keys are taken here first, on their way down to it: they drive the
+  // player as the phone's commands do (PlayerManager), so the phones hear of every change.
+  // Back, Home and the volume are left to the TV. Nothing is taken while no video is loaded.
+  var SEEK_STEP = 10;          // seconds per press, as Google's own player
+  var SEEK_CHAIN_MS = 1500;    // presses this close add up, though the video has not moved yet
+  var remoteSeek = { to: 0, at: 0 };
+
+  // The key's name, or its code on older TVs that leave the name out.
+  var KEY_CODES = { 13: "Enter", 37: "ArrowLeft", 38: "ArrowUp", 39: "ArrowRight", 40: "ArrowDown",
+    179: "MediaPlayPause", 415: "MediaPlay", 19: "MediaPause", 412: "MediaRewind", 417: "MediaFastForward" };
+  var KEYS = {
+    Enter: "toggle", MediaPlayPause: "toggle", " ": "toggle",
+    MediaPlay: "play", MediaPause: "pause",
+    ArrowLeft: "back", MediaRewind: "back",
+    ArrowRight: "forward", MediaFastForward: "forward",
+    ArrowUp: "show", ArrowDown: "show",
+  };
+
+  function mediaLoaded() {
+    try { return player.getPlayerState() !== messages.PlayerState.IDLE; } catch (e) { return false; }
+  }
+
+  function seekBy(delta) {
+    var now = Date.now();
+    var from = now - remoteSeek.at < SEEK_CHAIN_MS ? remoteSeek.to : player.getCurrentTimeSec();
+    var to = Math.max(0, from + delta);
+    var d = player.getDurationSec();
+    // A live stream has no end to keep within (the Cast player gives some 2^32 seconds).
+    if (isFinite(d) && d > 0 && d < 4294967296) to = Math.min(to, Math.max(0, d - 1));
+    remoteSeek = { to: to, at: now };
+    player.seek(to);
+  }
+
+  function onRemoteKey(event) {
+    var key = event.key && event.key !== "Unidentified" ? event.key : KEY_CODES[event.keyCode];
+    var action = KEYS[key];
+    if (!action || !mediaLoaded()) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    try {
+      if (action === "toggle") { if (isPaused()) player.play(); else player.pause(); }
+      else if (action === "play") player.play();
+      else if (action === "pause") player.pause();
+      else if (action === "back") seekBy(-SEEK_STEP);
+      else if (action === "forward") seekBy(SEEK_STEP);
+      else ui.peek();
+    } catch (e) {
+      reportError("remote", key, e && e.message);
+    }
+    // Someone is there: the dark after the sleep timer lifts, and the 20 minutes of pause start again.
+    // The bar comes by itself: the video's pause, play and seeking events bring it (ui.js).
+    restCheck(true);
+  }
+
+  // Capture, on the window: before the element that has the focus (the framework's player) sees the key.
+  window.addEventListener("keydown", onRemoteKey, true);
+  // The framework's other handlers of the same keys see nothing of them either.
+  ["keyup", "keypress"].forEach(function (type) {
+    window.addEventListener(type, function (event) {
+      var key = event.key && event.key !== "Unidentified" ? event.key : KEY_CODES[event.keyCode];
+      if (KEYS[key] && mediaLoaded()) { event.preventDefault(); event.stopImmediatePropagation(); }
+    }, true);
+  });
+
+  // The TV asks for the controls (a press it handled itself, or the Assistant): our bar answers.
+  var SystemEvent = framework.system.EventType;
+  if (SystemEvent && SystemEvent.SHOW_MEDIA_CONTROLS) {
+    context.addEventListener(SystemEvent.SHOW_MEDIA_CONTROLS, function (event) {
+      var State = framework.system.MediaControlsState;
+      if (mediaLoaded() && (!State || event.mediaControlsState === State.SHOW)) ui.peek();
+    });
+  }
+
+  // A touch screen (Nest Hub) keeps the framework's player: there it is the only way to pause by hand.
+  context.addEventListener(SystemEvent.READY, function () {
+    var caps = null;
+    try { caps = context.getDeviceCapabilities(); } catch (e) { /* an old framework */ }
+    document.documentElement.classList.toggle("touch", !!(caps && caps.touch_input_supported));
+  });
+
   /* ---------- custom messages ---------- */
 
   context.addCustomMessageListener(NAMESPACE, function (event) {
