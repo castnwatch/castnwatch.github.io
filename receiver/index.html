@@ -2,6 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<!-- Nothing this page asks for (playlists, segments, files, pictures) carries its address as
+     Referer. Before the app hands the TV a video's own address, it checks that the site serves
+     the video to a request without one, and the TV must then ask the same way: sites that keep
+     their videos for their own pages often let such a request through, and answer another
+     page's address, this one's included, with a refusal or with another video. -->
+<meta name="referrer" content="no-referrer">
 <title>Cast'n Watch</title>
 <link rel="stylesheet" href="receiver.css">
 <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
