@@ -8,6 +8,6 @@ Site public de l'application Cast'n Watch (Android et iPhone), servi par GitHub 
 - [Page de démonstration](https://castnwatch.github.io/demo.html), pour essayer la détection et la diffusion
 - [Page « popups »](https://castnwatch.github.io/popups.html), pour voir une fenêtre surgissante bloquée
 
-Contact : castnwatch.support@gmail.com.
+Contact : castnwatch@verpys.fr.
 
 Ces pages sont copiées depuis le dossier `store/site/` du dépôt de l'application : les modifier là-bas, puis les recopier ici.
