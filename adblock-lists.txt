@@ -1,0 +1,13 @@
+# Cast'n Watch : où l'application télécharge ses listes de blocage.
+#
+# Les deux apps (iPhone et Android) lisent ce fichier avant chaque mise à jour des listes. Pour
+# changer une adresse sans publier de nouvelle version, il suffit de le modifier ici.
+# Une ligne par adresse : le nom de la liste, puis l'adresse, en https. L'ordre compte : une
+# adresse ne sert que si celles d'avant ne répondent pas. Les adresses inscrites dans l'app sont
+# essayées ensuite. Un nouvel hébergeur se nomme aussi dans privacy.html (§ 3).
+
+stevenblack https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts
+
+hagezi-pro https://gitlab.com/hagezi/mirror/-/raw/main/dns-blocklists/wildcard/pro-onlydomains.txt
+hagezi-pro https://codeberg.org/hagezi/mirror2/raw/branch/main/dns-blocklists/wildcard/pro-onlydomains.txt
+hagezi-pro https://raw.githubusercontent.com/hagezi/dns-blocklists/main/wildcard/pro-onlydomains.txt
